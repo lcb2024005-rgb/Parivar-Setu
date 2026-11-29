@@ -12,7 +12,7 @@
 [![Languages](https://img.shields.io/badge/languages-Hindi%20%C2%B7%20Awadhi%20%C2%B7%20Bhojpuri%20%C2%B7%20Urdu%20%C2%B7%20English-purple)](#)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-[Landing page](docs/index.html) · [Architecture](docs/ARCHITECTURE.md) · [Full design review (HTML)](docs/design-review.html) · [Pitch deck (PDF)](docs/assets/Parivar_Setu_Pitch.pdf) · [Roadmap](docs/ROADMAP.md)
+[Landing page](index.html) · [Architecture](docs/ARCHITECTURE.md) · [Full design review (HTML)](docs/design-review.html) · [Pitch deck (PDF)](docs/assets/Parivar_Setu_Pitch.pdf) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
@@ -149,7 +149,7 @@ Read the full design in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | [Scheme Catalogue](docs/SCHEMES.md) | The 10 UP schemes encoded first, with eligibility and benefit |
 | [Specs](docs/specs/) | Draft SQL schema, model config and an example scheme rule |
 
-HTML pages (GitHub Pages ready, under `docs/`): [`index.html`](docs/index.html) · [`architecture.html`](docs/architecture.html) · [`roadmap.html`](docs/roadmap.html) · [`design-review.html`](docs/design-review.html)
+HTML pages (GitHub Pages ready, styled by [`style.css`](style.css)): [`index.html`](index.html) · [`architecture.html`](architecture.html) · [`roadmap.html`](roadmap.html) · [`design-review.html`](docs/design-review.html)
 
 ## Planned repository layout
 

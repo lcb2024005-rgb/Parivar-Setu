@@ -1,6 +1,6 @@
 # Roadmap & Build Plan
 
-[← Back to README](../README.md) · Visual version: [`roadmap.html`](roadmap.html)
+[← Back to README](../README.md) · Visual version: [`roadmap.html`](../roadmap.html)
 
 > **Current phase:** design complete. Product code is written on site during the 24-hour hackathon, from an hour-0 skeleton. Anything that depends on a real government system is **mocked behind the same interface the real API will use**.
 

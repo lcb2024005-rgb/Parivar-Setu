@@ -1,6 +1,6 @@
 # Architecture
 
-[← Back to README](../README.md) · Interactive version: [`architecture.html`](architecture.html) · Original long-form review: [`design-review.html`](design-review.html)
+[← Back to README](../README.md) · Interactive version: [`architecture.html`](../architecture.html) · Original long-form review: [`design-review.html`](design-review.html)
 
 A **FastAPI** service runs a **LangGraph** flow. Language models hear, read and phrase. **Only the rule engine decides eligibility.** The citizen confirms every risky field. The outbox files exactly once.
 
