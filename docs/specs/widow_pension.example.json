@@ -1,0 +1,73 @@
+{
+  "_comment": "Illustrative SchemeRule (design spec). G.O. numbers and paragraphs are placeholders until filled from the official G.O.",
+  "scheme_id": "widow_pension",
+  "names": {
+    "hi": "निराश्रित महिला पेंशन",
+    "en": "Destitute Women (Widow) Pension",
+    "awa": "बेवा पिंसिन"
+  },
+  "department": "Women Welfare",
+  "portal_url": "https://sspy-up.gov.in",
+  "outcome": "file",
+  "version": "2026-12-08.1",
+  "status": "draft",
+  "effective_from": "2026-12-08",
+  "applies_to": "member",
+  "clauses": [
+    {
+      "id": "widowed",
+      "rule": { "==": [{ "var": "member.marital_status" }, "widowed"] },
+      "cite": { "go": "<G.O. no.>", "para": "<para>", "page": 1 }
+    },
+    {
+      "id": "female",
+      "rule": { "==": [{ "var": "member.gender" }, "F"] },
+      "cite": { "go": "<G.O. no.>", "para": "<para>", "page": 1 }
+    },
+    {
+      "id": "age_18",
+      "rule": { ">=": [{ "var": "member.age" }, 18] },
+      "cite": { "go": "<G.O. no.>", "para": "<para>", "page": 1 }
+    },
+    {
+      "id": "income",
+      "rule": { "<=": [{ "var": "family.annual_income" }, 200000] },
+      "interval": true,
+      "cite": { "go": "<G.O. no.>", "para": "<para>", "page": 2 },
+      "source": "sspy-up.gov.in, eligibility"
+    },
+    {
+      "id": "no_other_pension",
+      "rule": { "!": [{ "var": "member.receives_govt_pension" }] },
+      "cite": { "go": "<G.O. no.>", "para": "<para>", "page": 2 }
+    }
+  ],
+  "benefit": { "amount_inr": 1000, "period": "month", "to": "applicant_dbt_account" },
+  "documents": [
+    { "id": "husband_death_certificate", "when": true },
+    { "id": "income_certificate", "when": { "!": [{ "var": "family.income_verified" }] } },
+    { "id": "bank_passbook", "when": true },
+    { "id": "aadhaar", "when": true }
+  ],
+  "form_schema": {
+    "fields": [
+      { "id": "applicant_name", "source": ["registry"], "tier": 1 },
+      { "id": "age", "source": ["registry"], "tier": 1 },
+      { "id": "annual_income", "source": ["registry", "stated", "ocr"], "tier": 2 },
+      { "id": "bank_account_no", "source": ["ocr"], "tier": 3, "confirm": "last4" },
+      { "id": "ifsc", "source": ["ocr"], "tier": 3, "validate": "ifsc" }
+    ]
+  },
+  "personas": [
+    { "id": "p01_sunita", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 36, "family.annual_income": [135000, 165000], "member.receives_govt_pension": false }, "expected": "ELIGIBLE" },
+    { "id": "p02_income_at_limit", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 40, "family.annual_income": 200000, "member.receives_govt_pension": false }, "expected": "ELIGIBLE" },
+    { "id": "p03_income_plus_1", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 40, "family.annual_income": 200001, "member.receives_govt_pension": false }, "expected": "NOT_ELIGIBLE" },
+    { "id": "p04_income_crosses_limit", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 40, "family.annual_income": [180000, 220000], "member.receives_govt_pension": false }, "expected": "NEEDS_INFO" },
+    { "id": "p05_income_missing", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 40, "member.receives_govt_pension": false }, "expected": "NEEDS_INFO" },
+    { "id": "p06_already_pensioned", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 40, "family.annual_income": 100000, "member.receives_govt_pension": true }, "expected": "NOT_ELIGIBLE" },
+    { "id": "p07_age_17", "facts": { "member.marital_status": "widowed", "member.gender": "F", "member.age": 17, "family.annual_income": 100000, "member.receives_govt_pension": false }, "expected": "NOT_ELIGIBLE" }
+  ],
+  "drafted_by_model": "gemma4:26b-a4b-it-qat",
+  "approved_by": null,
+  "rule_hash": null
+}

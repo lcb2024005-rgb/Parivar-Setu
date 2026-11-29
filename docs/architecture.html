@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture — Parivar Setu</title>
+<meta name="description" content="System architecture of Parivar Setu: FastAPI gateway, LangGraph flow, rule engine, hybrid RAG, document vision and exactly-once filing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">से</span> Parivar Setu <span class="deva">परिवार सेतु</span></a>
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a class="active" href="architecture.html">Architecture</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="design-review.html">Design review</a></li>
+      <li><a href="https://github.com/lcb2024005-rgb/Parivar-Setu">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="eyebrow">03 · कार्यप्रणाली · How it works</span>
+    <h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">A FastAPI service runs a LangGraph flow.<br>Only the rule engine decides eligibility.</h1>
+    <p class="lead">Language models hear, read and phrase. The rule engine decides, from approved rules with citations. The citizen confirms every risky field. The outbox files exactly once.</p>
+  </div>
+</header>
+
+<section id="layers" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Five layers</h2>
+    <p class="muted">Model hosts and partner systems sit at the side. Every engine reads and writes the stores below it.</p>
+    <div class="layers" style="margin-top:22px">
+      <div class="layer">
+        <div class="lname">1 · Channels<small>who talks to it</small></div>
+        <div class="boxes">
+          <div class="box"><b>Citizen PWA</b><span>voice · camera · chat</span></div>
+          <div class="box"><b>Admin console</b><span>G.O. review, approval</span></div>
+          <div class="box"><b>Officer console</b><span>mock department</span></div>
+          <div class="box"><b>MCP clients</b><span>1076 · CSC copilots</span></div>
+          <div class="box ext"><b>WhatsApp · IVR</b><span>later, same graph</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lname">2 · Gateway<small>one FastAPI app</small></div>
+        <div class="boxes">
+          <div class="box code"><b>FastAPI gateway</b><span>session · OTP consent · rate limits & token budgets · Idempotency-Key · PII-free logs</span></div>
+          <div class="box code"><b>MCP server</b><span>anonymous facts only · /eligibility/mcp/</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lname">3 · LangGraph<small>one run per turn</small></div>
+        <div class="boxes">
+          <div class="box" style="flex-basis:100%">
+            <div class="flow">
+              <span class="node det">guard_in</span><span class="arrow">→</span>
+              <span class="node">understand</span><span class="arrow">→</span>
+              <span class="node det">parivar_scan</span><span class="arrow">→</span>
+              <span class="node">explain · ask</span><span class="arrow">→</span>
+              <span class="node det">prepare_draft</span><span class="arrow">→</span>
+              <span class="node wait">confirm_fields ⏸</span><span class="arrow">→</span>
+              <span class="node wait">final_review ⏸</span><span class="arrow">→</span>
+              <span class="node det">submit</span><span class="arrow">→</span>
+              <span class="node">respond</span>
+            </div>
+            <p class="small muted" style="margin:10px 0 0">Side branch: <code>understand → rag_answer → respond</code> for "how" and "where" questions. Dashed nodes wait for a tap (LangGraph interrupts).</p>
+          </div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lname">4 · Engines<small>called by nodes</small></div>
+        <div class="boxes">
+          <div class="box ai"><b>Voice</b><span>IndicConformer ASR on CPU · numerals · clips + Parler-TTS</span></div>
+          <div class="box ai"><b>Document vision</b><span>quality gate · rectify · QR first · VLM JSON · validators · dual-read</span></div>
+          <div class="box code"><b>Rule engine</b><span>tri-state JSONLogic, intervals · proof trace · SQL compiler</span></div>
+          <div class="box ai"><b>Hybrid RAG</b><span>clause chunks · BM25 + e5 · RRF · rerank · gate · cited answers</span></div>
+          <div class="box code"><b>Model gateway</b><span>local → Kaggle → API → replay · 800 ms health · budgets</span></div>
+          <div class="box code"><b>Filing outbox</b><span>one transaction · retry + breaker · Ed25519 QR receipt</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lname">5 · Stores<small>SQLite → Postgres</small></div>
+        <div class="boxes">
+          <div class="box"><b>Operational DB</b><span>facts · drafts · outbox · consent</span></div>
+          <div class="box"><b>Knowledge store</b><span>scheme versions · chunks · vectors</span></div>
+          <div class="box"><b>Blob store</b><span>encrypted documents · audio · PDFs · G.O.s</span></div>
+          <div class="box"><b>Cache</b><span>kv table now, Valkey later</span></div>
+          <div class="box"><b>Analytics</b><span>DuckDB · district view · impact preview</span></div>
+          <div class="box"><b>Audit log</b><span>append-only, hash-chained</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="lname" style="background:var(--saffron)">Side systems<small>model hosts & partners</small></div>
+        <div class="boxes">
+          <div class="box ext"><b>1 · Our GPU</b><span>RTX 4060 · Ollama · Gemma 4 E4B</span></div>
+          <div class="box ext"><b>2 · Kaggle (optional)</b><span>Gemma 4 26B or Sarvam-30B</span></div>
+          <div class="box ext"><b>3 · Hosted APIs</b><span>Groq · Gemini · Bhashini</span></div>
+          <div class="box ext"><b>4 · Replay</b><span>recorded responses</span></div>
+          <div class="box ext"><b>Department portal (mock)</b><span>own service, dedupes by key</span></div>
+          <div class="box ext"><b>Family ID registry (mock)</b><span>Planning Dept API later</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--indigo)"></i>AI model at work</span>
+      <span><i style="background:var(--green)"></i>Deterministic code</span>
+      <span><i style="background:var(--saffron)"></i>External / partner system</span>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>Three design rules</h2>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h3>Perceive, decide, confirm</h3><p>LLMs hear, read and phrase. The rule engine decides from cited rules. The citizen confirms risky fields. The outbox files once.</p></div>
+      <div class="card"><h3>The graph calls tools, not the model</h3><p>No free tool-calling on the citizen path. The model returns JSON that code validates. Text hidden in a document cannot trigger a filing.</p></div>
+      <div class="card"><h3>One interface, four drivers</h3><p>Every model sits behind one interface with local, kaggle, api and replay drivers in <code>config/models.yaml</code>. Swapping a model is a config line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="turn">
+  <div class="wrap">
+    <h2>One voice turn passes nine stations</h2>
+    <p class="muted">AI models work at four of them. The turn handler transcribes and normalises before the graph runs, so the graph only ever sees text.</p>
+    <div class="stations" style="margin-top:22px">
+      <div class="station k-dev"><div class="n">1</div><b>Speak</b>PWA mic<div class="t">≈0.3 s</div></div>
+      <div class="station k-model"><div class="n">2</div><b>Transcribe</b>IndicConformer<div class="t">≈0.6 s</div></div>
+      <div class="station k-det"><div class="n">3</div><b>Normalise</b>numbers, dialect<div class="t">&lt;0.05 s</div></div>
+      <div class="station k-det"><div class="n">4</div><b>Guard</b>distress, scams<div class="t">&lt;0.05 s</div></div>
+      <div class="station k-model"><div class="n">5</div><b>Understand</b>Gemma 4 JSON<div class="t">≈1.0 s</div></div>
+      <div class="station k-det"><div class="n">6</div><b>Decide</b>rule engine<div class="t">&lt;0.01 s</div></div>
+      <div class="station k-model"><div class="n">7</div><b>Compose</b>templates + glue<div class="t">≈0.5 s</div></div>
+      <div class="station k-det"><div class="n">8</div><b>Check</b>claim validator<div class="t">&lt;0.01 s</div></div>
+      <div class="station k-model"><div class="n">9</div><b>Speak back</b>clips + Parler<div class="t">≈0.4 s</div></div>
+    </div>
+
+    <div class="latency card">
+      <h3>Latency budget, before measurement</h3>
+      <p class="small muted">Bars start where the previous stage ends. Red line: 3.5 s p50 target. Scale 0–4 s.</p>
+      <div id="lat"></div>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap grid g2">
+    <div>
+      <h2>Worked example</h2>
+      <p><strong>Turn 1 (Awadhi):</strong> <em>हमार मनई दुई साल पहिले गुजर गए। दुई बिटिया हैं। हमरे खातिर कौनो योजना है का?</em></p>
+      <p class="muted">Understand returns intent, facts with the words they came from, and confidence. The model never sees names or IDs — members are <code>m1</code>…<code>m5</code>.</p>
+      <pre>{
+  "intent": "discover",
+  "lang": "awa",
+  "facts": [
+    {"path": "m1.marital_status",
+     "value": "widowed", "conf": 0.9},
+    {"path": "family.daughters_count",
+     "value": 2, "conf": 0.95}
+  ]
+}</pre>
+    </div>
+    <div>
+      <h2>&nbsp;</h2>
+      <p><strong>Turn 2:</strong> <em>"साल भर मा डेढ़ लाख के आसपास।"</em> → interval <code>[1,35,000 – 1,65,000]</code>, read back before use.</p>
+      <p class="muted">The whole interval is under the ₹2,00,000 limit, so the verdict holds without an exact figure.</p>
+      <pre>{
+  "member_id": "m1",
+  "scheme_id": "widow_pension",
+  "rule_version": "2026-12-08.1",
+  "verdict": "ELIGIBLE",
+  "trace": [
+    {"clause": "widowed", "result": true},
+    {"clause": "age_18", "fact": "registry: 36",
+     "result": true},
+    {"clause": "income",
+     "fact": "[135000, 165000]",
+     "rule": "&lt;= 200000", "result": true,
+     "cite": {"go": "&lt;G.O. no.&gt;"}}
+  ]
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="filing">
+  <div class="wrap">
+    <h2>Filing exactly once</h2>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card"><h3>Citizen</h3><p>Approves the final form in the review screen.</p></div>
+      <div class="card"><h3>Parivar Setu</h3><p>Saves draft status and outbox row in one transaction.</p></div>
+      <div class="card"><h3>Portal (mock)</h3><p>Accepts once per idempotency key, even across retries.</p></div>
+      <div class="card"><h3>Receipt</h3><p>Same application number; Ed25519-signed QR anyone can verify.</p></div>
+    </div>
+    <p class="muted" style="margin-top:16px">If the portal is down, the outbox keeps retrying. In the demo we switch the mock portal off and on to show there is no duplicate.</p>
+  </div>
+</section>
+
+<section id="prod">
+  <div class="wrap">
+    <h2>From hackathon to production, on the same interfaces</h2>
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Concern</th><th>Hackathon (24 h)</th><th>Production</th></tr></thead>
+        <tbody>
+          <tr><td>Models</td><td>Our GPU → Kaggle → hosted APIs (synthetic data only)</td><td>Open models on State Data Centre / IndiaAI GPUs</td></tr>
+          <tr><td>System of record</td><td>SQLite in WAL mode</td><td>PostgreSQL, row-level security, PITR</td></tr>
+          <tr><td>Retrieval index</td><td>In memory: bm25s + numpy</td><td>Qdrant hybrid, or pgvector + OpenSearch</td></tr>
+          <tr><td>Cache, rate limits, events</td><td>SQLite kv + in-process broker</td><td>Valkey, Streams / pub-sub</td></tr>
+          <tr><td>Documents</td><td>Encrypted local files with TTL</td><td>Object storage with KMS envelope keys</td></tr>
+          <tr><td>Registry & identity</td><td>Mocks badged SIMULATED</td><td>Family ID APIs; DigiLocker, e-District via API Setu</td></tr>
+          <tr><td>MCP auth</td><td>Bearer token per client</td><td>OAuth 2.1, per-client scopes</td></tr>
+          <tr><td>Observability</td><td>Structured logs + audit table</td><td>OpenTelemetry, Langfuse self-hosted in India</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Parivar Setu · Team DawnStreak · AI Kaushal Hackathon 2026</span>
+    <span><a href="design-review.html">Read the full design review →</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var stages = [
+    ["Upload over 5G", 0.3, "#999"],
+    ["Transcribe", 0.6, "var(--indigo)"],
+    ["Normalise and guard", 0.1, "var(--green)"],
+    ["Understand", 1.0, "var(--indigo)"],
+    ["Decide", 0.01, "var(--green)"],
+    ["Compose", 0.5, "var(--indigo)"],
+    ["Check", 0.01, "var(--green)"],
+    ["Voice out and network", 0.4, "var(--indigo)"]
+  ];
+  var max = 4, start = 0, html = "";
+  stages.forEach(function (s) {
+    html += '<div class="lat-row"><span>' + s[0] + '</span><div class="lat-track">' +
+      '<div class="lat-bar" style="left:' + (start / max * 100) + '%;width:' + Math.max(s[1] / max * 100, 0.6) + '%;background:' + s[2] + '"></div>' +
+      '<div class="lat-target" style="left:' + (3.5 / max * 100) + '%"></div></div><span class="small">' + s[1] + ' s</span></div>';
+    start += s[1];
+  });
+  html += '<div class="lat-row"><strong>Turn, voice to voice</strong><div class="lat-track">' +
+    '<div class="lat-bar" style="left:0;width:' + (start / max * 100) + '%;background:var(--saffron)"></div>' +
+    '<div class="lat-target" style="left:' + (3.5 / max * 100) + '%"></div></div><strong class="small">' + start.toFixed(1) + ' s</strong></div>';
+  document.getElementById("lat").innerHTML = html;
+})();
+</script>
+</body>
+</html>

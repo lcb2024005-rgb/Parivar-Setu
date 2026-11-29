@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parivar Setu: Vernacular Citizen Services Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a technical reference for judges, mentors and the team, conclusion first
+   IDEA    a State engineering dossier: one layered system map, then one sheet per subsystem
+   PICTURE the layered map, with the nine stations of one voice turn marked in saffron
+   COLOUR  white ground, project navy ink, saffron for the language-model path, green for deterministic code
+   TYPE    Source Serif 4 headings, Inter text, Noto Devanagari fallbacks, JetBrains Mono for code
+   LAYOUT  navy title band with four figures beside the title; full-width map; sections pair text with a graphic; one column on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1220);
+--ink:light-dark(#1e2230,#e6e9f0);
+--muted:light-dark(#596072,#a6adbd);
+--navy:light-dark(#112250,#aebfff);
+--hero:light-dark(#112250,#0a1430);
+--sf:light-dark(#e8821e,#ef9440);
+--sfi:light-dark(#a9550a,#f6a65a);
+--gr:light-dark(#1a7a4c,#5cc893);
+--mr:light-dark(#a23b2a,#ff8a74);
+--gd:light-dark(#c39a3f,#d9b866);
+--card:light-dark(#ffffff,#131b2e);
+--line:light-dark(#cdd3df,#2d3752);
+--code:light-dark(#f3f5f9,#10182a);
+--tn:light-dark(#e8ecf6,#17213b);
+--ts:light-dark(#fcefe0,#2b2015);
+--tg:light-dark(#e2f1e8,#12271c);
+--tgo:light-dark(#f6f0df,#262110);
+--tsa:light-dark(#f1eee8,#1c1b19)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4","Noto Serif Devanagari",Georgia,serif;font-weight:600;color:var(--navy);letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,46px);color:#fff}
+h2{font-size:clamp(25px,3vw,30px);max-width:30em;margin-bottom:14px}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 12px;max-width:44em}
+a{color:var(--navy)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.tri{height:5px;background:linear-gradient(90deg,var(--sf) 0 33.4%,#fff 33.4% 66.6%,var(--gr) 66.6%)}
+.hero{background:var(--hero);color:#e9ecf6;padding:clamp(28px,4vw,52px) max(5vw,16px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero p{color:#d5dbee;font-size:16.5px;margin-top:14px}
+.hero .when{color:#aeb8d6;font-size:14px;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid #3a4a7a}
+.figs div{padding:14px 14px 14px 0;border-bottom:1px solid #3a4a7a}
+.figs dt{font:600 30px/1.1 "Source Serif 4",Georgia,serif;color:#fff;white-space:nowrap}
+.figs dd{margin:4px 0 0;font-size:14px;color:#c3cbe4;line-height:1.4}
+.nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;white-space:nowrap;font-size:14px;font-weight:500;text-decoration:none;padding:12px 2px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:60em}
+.dia{min-width:960px;width:100%;height:auto;display:block}
+.dia.mid{min-width:860px}
+.hint{display:none;font-size:14px;color:var(--muted);margin:6px 0 0}
+@media(max-width:900px){.hint{display:block}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:22px}
+.cols3 h3{margin-top:0}
+.cols3 p{font-size:15.5px}
+@media(max-width:900px){.cols,.hero-grid,.cols3{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th{text-align:left;font-weight:600;color:var(--navy);border-bottom:1.5px solid var(--navy);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin:10px 0 4px}
+code{font:13.5px/1.5 "JetBrains Mono","Noto Sans Devanagari",ui-monospace,monospace;overflow-wrap:anywhere}
+.cb{margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--code)}
+.cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 2px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.copy{font:600 14px Inter,sans-serif;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:6px 14px;margin:3px 0;cursor:pointer}
+.copy:hover{border-color:var(--navy)}
+.copy:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:2px solid var(--sf);outline-offset:2px}
+pre{margin:0;padding:12px 14px;overflow-x:auto}
+pre code{overflow-wrap:normal;white-space:pre}
+.k{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px}
+.llm{background:var(--sf)}.det{background:var(--gr)}.spch{background:var(--navy)}.dev{background:var(--gd)}
+.wf{margin-top:8px}
+.wr{display:grid;grid-template-columns:12.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.wt{position:relative;height:20px;background:linear-gradient(90deg,transparent calc(87.5% - 1px),var(--mr) calc(87.5% - 1px),var(--mr) calc(87.5% + 1px),transparent calc(87.5% + 1px)),linear-gradient(90deg,var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.wt i{position:absolute;top:2px;bottom:2px;border-radius:3px;min-width:3px}
+.wv{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wr.tot{font-weight:600;border-top:1px solid var(--line);margin-top:4px;padding-top:7px}
+.wr.tot i{background:var(--ink);opacity:.75}
+.ax{position:relative;height:18px;font-size:13px;color:var(--muted)}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
+.ax .tg{color:var(--mr);font-weight:600}
+.sb{display:flex;height:30px;border-radius:5px;overflow:hidden;margin:10px 0 6px;border:1px solid var(--line)}
+.sb span{display:block;height:100%}
+.sb .spare{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 7px)}
+.sbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:4px 18px;font-size:14px}
+.sbl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brk{font-size:14px;color:var(--sfi);font-weight:600;border-bottom:2px solid var(--sf);width:75%;padding-bottom:3px;margin-top:6px}
+.note{font-size:14px;color:var(--muted)}
+.nw{white-space:nowrap}
+ul,ol{padding-left:1.2em;margin:0 0 12px;max-width:46em}
+li{margin:4px 0}
+details{margin-top:14px;border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--navy);min-height:44px}
+details .cb{margin:0 12px 12px}
+.foot{font-size:14px;color:var(--muted)}
+.scope{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin-top:8px}
+.scope>div{border-top:2px solid var(--navy);padding-top:2px}
+.scope h3{margin-top:8px}
+.scope ul{font-size:15.5px}
+@media(max-width:1100px){.band,.hero{padding-left:24px;padding-right:24px}.nav{padding-left:24px;padding-right:24px}}
+@media(max-width:900px){.scope{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scope{grid-template-columns:minmax(0,1fr)}}
+@media print{@page{size:A4 landscape;margin:10mm}.nav,.copy,.hint{display:none}.dia,.dia.mid{min-width:0}.scroll,.tw,pre{overflow:visible}pre code{white-space:pre-wrap}.band{padding:14px 0;break-inside:auto}h2,h3{break-after:avoid}figure,tr,.cb{break-inside:avoid}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.scope{grid-template-columns:repeat(4,minmax(0,1fr))}body{font-size:10.5pt}table{font-size:9.5pt}h1{font-size:30pt}h2{font-size:19pt}.hero,.tri,svg,.sb,.wt i,.k{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* diagram classes */
+svg text{font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+.fn{fill:var(--tn)}.fs{fill:var(--ts)}.fg{fill:var(--tg)}.fgo{fill:var(--tgo)}.fsa{fill:var(--tsa)}
+.bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.dash{stroke-dasharray:5 4}
+.pill{fill:var(--card);stroke:var(--navy);stroke-width:1.2}
+.bt{fill:var(--ink);font-size:13px;font-weight:600}
+.bs{fill:var(--muted);font-size:12px}
+.pt{fill:var(--ink);font-size:12px;font-weight:600;text-anchor:middle}
+.zl{fill:var(--navy);font-size:13px;font-weight:700}
+.zs{fill:var(--muted);font-size:12px}
+.lb{fill:var(--muted);font-size:12px}
+.ed{fill:none;stroke:var(--muted);stroke-width:1.3}
+.ahp{fill:var(--muted)}
+.ahs{fill:var(--sf)}
+.bg{fill:var(--sf)}
+.bn{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+.rt{stroke:var(--sf);stroke-width:6;stroke-linecap:round}
+.stc{fill:var(--card);stroke:var(--sf);stroke-width:4}
+.stn{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle}
+.vt{fill:var(--navy);font-size:14px;font-weight:700;text-anchor:middle}
+.cs{fill:var(--ink);font-size:12px;text-anchor:middle}
+.cm{fill:var(--muted);font-size:12px;text-anchor:middle}
+.tm{fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle}
+.tok{fill:var(--navy)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-weight:500;white-space:normal}.stack td:empty{display:none}.wr{grid-template-columns:8.5em minmax(0,1fr) 3.8em}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>Parivar Setu: Vernacular Citizen Services Assistant</h1>
+   <p>Uttar Pradesh links 98 welfare schemes across 32 departments to Family ID, which covers about 4 crore families. Yet a widow in Barabanki who speaks Awadhi still has to find the scheme, the office and the form on her own.</p>
+   <p>Sunita Devi, 36, lost her husband two years ago and has two daughters. She asks Parivar Setu, in Awadhi, whether there is anything for her. One conversation later, her application is filed, with a receipt she can verify.</p>
+   <p class="when">Team DawnStreak's design for AI Kaushal Hackathon 2026, use case 2: Vernacular Citizen Services Assistant. Updated 22 November 2026. Sunita Devi and her family are a synthetic demo persona.</p>
+  </div>
+  <dl class="figs">
+   <div><dt>5 languages</dt><dd>Hindi, Awadhi, Bhojpuri, Urdu and English, by voice; dialect accuracy measured before the finals</dd></div>
+   <div><dt>1 conversation</dt><dd>from "is there anything for me?" to an application filed, with a signed receipt</dd></div>
+   <div><dt>≈₹1</dt><dd>GPU cost per filed application on IndiaAI GPUs; ₹0 to the citizen</dd></div>
+   <div><dt>0</dt><dd>eligibility verdicts written by an LLM; every verdict cites its G.O. clause</dd></div>
+  </dl>
+ </div>
+</header>
+<nav class="nav" aria-label="Sections">
+ <a href="#summary">Summary</a><a href="#map">Architecture</a><a href="#turn">One turn</a><a href="#build">24-hour build</a><a href="#differ">How we differ</a><a href="#models">Models</a><a href="#rag">RAG</a><a href="#cache">Caching</a><a href="#schemes">Schemes</a><a href="#tools">Tools and APIs</a><a href="#mcp">MCP server</a><a href="#responsible">Responsible AI</a><a href="#db">Database</a><a href="#prod">Production</a><a href="#before">Before we submit</a><a href="#appendix">Appendix</a>
+</nav>
+
+<section class="band" id="summary" style="border-top:0">
+ <div class="wrap">
+  <h2>The gap is the last mile: from eligible to filed</h2>
+  <p>Discovery tools already tell a citizen which schemes might suit her. What she still lacks is help that knows her family, explains it in her dialect, reads her papers and files the form. Parivar Setu does that in one conversation, and shows the department who is eligible but not yet enrolled.</p>
+  <div class="cols">
+   <div>
+    <h3>Sunita's family today, and with Parivar Setu</h3>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Step</th><th>Today</th><th>With Parivar Setu</th></tr></thead>
+     <tbody>
+      <tr><td>Finding schemes</td><td>Ask at the block office, a CSC or a cyber café; myScheme lists schemes but doesn't know her family</td><td>Every member is checked against every scheme from the Family ID record, with no questionnaire</td></tr>
+      <tr><td>Applying</td><td>A separate portal per scheme: sspy-up.gov.in for her widow pension, mksy.up.gov.in for her daughters' Kanya Sumangala</td><td>One conversation fills each official form</td></tr>
+      <tr><td>Documents</td><td>Photocopies taken to an office, or uploaded on each portal</td><td>A phone photo, checked and read on the spot; risky fields confirmed by her</td></tr>
+      <tr><td>Help</td><td>An operator at a CSC or cyber café, often for a service charge</td><td>Her own voice, in Awadhi; or an operator in assisted mode</td></tr>
+      <tr><td>Cost to her</td><td>Travel, a lost day's wages, service charges</td><td>₹0</td></tr>
+      <tr><td>Time to file</td><td>To be measured in the pilot</td><td>One conversation; timed in rehearsal</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div>
+    <h3>What the use case asks for, and where we deliver it</h3>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>The use case asks for</th><th>What we built</th><th>In the demo</th></tr></thead>
+     <tbody>
+      <tr><td>Proactive surfacing of schemes</td><td><code>parivar_scan</code> checks every family member against every active scheme, then asks the one question that settles the most</td><td class="nw">0:20–0:55</td></tr>
+      <tr><td>Explaining eligibility and documents</td><td>Compose, with reviewed dialect templates; the Why panel with G.O. citations; RAG for "how" and "where"</td><td class="nw">0:55–1:05</td></tr>
+      <tr><td>Reading, translating and completing the form</td><td>Document vision and <code>prepare_draft</code>; the filled form explained and read back in her dialect</td><td class="nw">1:05–2:15</td></tr>
+      <tr><td>Ending in something filed</td><td>The outbox files exactly once; a signed QR receipt anyone can verify</td><td class="nw">2:15–2:35</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>Five layers, with model hosts and partner systems at the side</h2>
+  <figure>
+   <div class="scroll">
+   <svg class="dia" viewBox="0 0 1200 728" role="img" aria-label="Layered architecture: channels, gateway, LangGraph, engines and stores, with model hosts and partner systems on the right. Saffron numbers mark the nine stations of one voice turn.">
+    <defs>
+     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="fn" x="0" y="0" width="1200" height="96"/>
+    <rect class="fsa" x="0" y="104" width="950" height="80"/>
+    <rect class="fs" x="0" y="192" width="950" height="148"/>
+    <rect class="fg" x="0" y="348" width="950" height="200"/>
+    <rect class="fgo" x="0" y="556" width="950" height="172"/>
+    <rect class="fn" x="958" y="104" width="242" height="624"/>
+
+    <text class="zl" x="16" y="44">Channels</text><text class="zs" x="16" y="62">who talks to it</text>
+    <text class="zl" x="16" y="140">Gateway</text><text class="zs" x="16" y="158">one FastAPI app</text>
+    <text class="zl" x="16" y="236">LangGraph</text><text class="zs" x="16" y="254">one run per turn</text>
+    <text class="zl" x="16" y="392">Engines</text><text class="zs" x="16" y="410">called by nodes</text>
+    <text class="zl" x="16" y="600">Stores</text><text class="zs" x="16" y="618">SQLite → Postgres</text>
+
+    <rect class="bx" x="130" y="18" width="188" height="62" rx="8"/><text class="bt" x="144" y="44">Citizen PWA</text><text class="bs" x="144" y="64">voice · camera · chat</text>
+    <rect class="bx" x="334" y="18" width="188" height="62" rx="8"/><text class="bt" x="348" y="44">Admin console</text><text class="bs" x="348" y="64">G.O. review, approval</text>
+    <rect class="bx" x="538" y="18" width="188" height="62" rx="8"/><text class="bt" x="552" y="44">Officer console</text><text class="bs" x="552" y="64">mock department</text>
+    <rect class="bx" x="742" y="18" width="188" height="62" rx="8"/><text class="bt" x="756" y="44">MCP clients</text><text class="bs" x="756" y="64">1076 · CSC copilots</text>
+    <rect class="bx dash" x="972" y="18" width="214" height="62" rx="8"/><text class="bt" x="986" y="44">WhatsApp · IVR</text><text class="bs" x="986" y="64">later, same graph</text>
+
+    <line class="ed" x1="176" y1="80" x2="176" y2="116" marker-end="url(#ah)"/><text class="lb" x="182" y="104">POST /turn</text>
+    <line class="ed" x1="282" y1="118" x2="282" y2="82" marker-end="url(#ah)"/><text class="lb" x="288" y="104">SSE</text>
+    <line class="ed" x1="380" y1="80" x2="380" y2="116" marker-end="url(#ah)"/><text class="lb" x="386" y="104">POST /admin/go</text>
+    <line class="ed" x1="788" y1="80" x2="788" y2="116" marker-end="url(#ah)"/><text class="lb" x="794" y="104">MCP over HTTP</text>
+
+    <rect class="bx" x="130" y="118" width="596" height="52" rx="8"/><text class="bt" x="144" y="139">FastAPI gateway</text><text class="bs" x="144" y="158">session · OTP consent · rate limits and token budgets · Idempotency-Key · PII-free logs</text>
+    <rect class="bx" x="742" y="118" width="188" height="52" rx="8"/><text class="bt" x="756" y="139">MCP server</text><text class="bs" x="756" y="158">anonymous facts only</text>
+
+    <text class="zl" x="972" y="128">Model hosts and partners</text>
+    <rect class="bx" x="972" y="140" width="214" height="46" rx="8"/><text class="bt" x="986" y="159">1 · Our GPU, RTX 4060</text><text class="bs" x="986" y="177">Ollama · Gemma 4 E4B</text>
+    <rect class="bx" x="972" y="194" width="214" height="46" rx="8"/><text class="bt" x="986" y="213">2 · Kaggle (optional)</text><text class="bs" x="986" y="231">Gemma 4 26B or Sarvam-30B</text>
+    <rect class="bx" x="972" y="248" width="214" height="46" rx="8"/><text class="bt" x="986" y="267">3 · Hosted APIs</text><text class="bs" x="986" y="285">Groq · Gemini · Bhashini</text>
+    <rect class="bx dash" x="972" y="302" width="214" height="42" rx="8"/><text class="bt" x="986" y="319">4 · Replay</text><text class="bs" x="986" y="336">recorded responses</text>
+    <text class="bs" x="972" y="372">The model gateway tries 1,</text>
+    <text class="bs" x="972" y="390">then 2, then 3, then 4.</text>
+    <text class="bs" x="972" y="408">Kaggle is optional; when on,</text>
+    <text class="bs" x="972" y="426">it stops after 30 idle min.</text>
+    <rect class="bx" x="972" y="466" width="214" height="52" rx="8"/><text class="bt" x="986" y="487">Department portal (mock)</text><text class="bs" x="986" y="505">own service, dedupes by key</text>
+    <rect class="bx" x="972" y="572" width="214" height="54" rx="8"/><text class="bt" x="986" y="594">Family ID registry (mock)</text><text class="bs" x="986" y="612">Planning Dept API later</text>
+    <rect class="bx dash" x="972" y="648" width="214" height="54" rx="8"/><text class="bt" x="986" y="670">DigiLocker · e-District</text><text class="bs" x="986" y="688">via API Setu, production</text>
+
+    <line class="ed" x1="186" y1="170" x2="186" y2="248" marker-end="url(#ah)"/><text class="lb" x="192" y="214">run_turn()</text>
+    <rect class="pill" x="398" y="204" width="112" height="30" rx="15"/><text class="pt" x="454" y="224">rag_answer</text>
+    <rect class="pill" x="130" y="250" width="112" height="30" rx="15"/><text class="pt" x="186" y="270">guard_in</text>
+    <rect class="pill" x="264" y="250" width="112" height="30" rx="15"/><text class="pt" x="320" y="270">understand</text>
+    <rect class="pill" x="398" y="250" width="112" height="30" rx="15"/><text class="pt" x="454" y="270">parivar_scan</text>
+    <rect class="pill" x="532" y="250" width="112" height="30" rx="15"/><text class="pt" x="588" y="270">explain · ask</text>
+    <rect class="pill" x="666" y="250" width="112" height="30" rx="15"/><text class="pt" x="722" y="270">respond</text>
+    <rect class="pill" x="398" y="296" width="112" height="30" rx="15"/><text class="pt" x="454" y="316">prepare_draft</text>
+    <rect class="pill dash" x="532" y="296" width="112" height="30" rx="15"/><text class="pt" x="588" y="316">confirm_fields</text>
+    <rect class="pill dash" x="666" y="296" width="112" height="30" rx="15"/><text class="pt" x="722" y="316">final_review</text>
+    <rect class="pill" x="800" y="296" width="112" height="30" rx="15"/><text class="pt" x="856" y="316">submit</text>
+    <path class="ed" d="M242 265H262" marker-end="url(#ah)"/>
+    <path class="ed" d="M376 265H396" marker-end="url(#ah)"/>
+    <path class="ed" d="M510 265H530" marker-end="url(#ah)"/>
+    <path class="ed" d="M644 265H664" marker-end="url(#ah)"/>
+    <path class="ed" d="M778 265H798" marker-end="url(#ah)"/><text class="lb" x="802" y="269">back to the phone</text>
+    <path class="ed" d="M320 250V219H396" marker-end="url(#ah)"/>
+    <path class="ed" d="M510 219H722V248" marker-end="url(#ah)"/>
+    <path class="ed" d="M454 280V294" marker-end="url(#ah)"/>
+    <path class="ed" d="M510 311H530" marker-end="url(#ah)"/>
+    <path class="ed" d="M644 311H664" marker-end="url(#ah)"/>
+    <path class="ed" d="M778 311H798" marker-end="url(#ah)"/>
+    <text class="lb" x="130" y="316">dashed: waits for a tap</text>
+    <path class="ed" d="M924 170V362" marker-end="url(#ah)"/><text class="lb" x="916" y="222" text-anchor="end">anonymous facts</text>
+
+    <rect class="bx" x="130" y="364" width="256" height="76" rx="8"/><text class="bt" x="144" y="388">Voice</text><text class="bs" x="144" y="408">IndicConformer ASR on the CPU</text><text class="bs" x="144" y="426">numerals · clips + Parler TTS</text>
+    <rect class="bx" x="402" y="364" width="256" height="76" rx="8"/><text class="bt" x="416" y="388">Document vision</text><text class="bs" x="416" y="408">quality gate · rectify · QR first</text><text class="bs" x="416" y="426">VLM JSON · validators · dual-read</text>
+    <rect class="bx" x="674" y="364" width="256" height="76" rx="8"/><text class="bt" x="688" y="388">Rule engine</text><text class="bs" x="688" y="408">tri-state JSONLogic, intervals</text><text class="bs" x="688" y="426">proof trace · SQL compiler</text>
+    <rect class="bx" x="130" y="460" width="256" height="76" rx="8"/><text class="bt" x="144" y="484">Hybrid RAG</text><text class="bs" x="144" y="504">clause chunks · BM25 + e5 · RRF</text><text class="bs" x="144" y="522">rerank · gate · cited answers</text>
+    <rect class="bx" x="402" y="460" width="256" height="76" rx="8"/><text class="bt" x="416" y="484">Model gateway</text><text class="bs" x="416" y="504">local → Kaggle → API → replay</text><text class="bs" x="416" y="522">health check 800 ms · budgets</text>
+    <rect class="bx" x="674" y="460" width="256" height="76" rx="8"/><text class="bt" x="688" y="484">Filing outbox</text><text class="bs" x="688" y="504">one transaction · retry + breaker</text><text class="bs" x="688" y="522">Ed25519 QR receipt</text>
+    <path class="ed" d="M530 460V450H944V163H970" marker-end="url(#ah)"/>
+    <path class="ed" d="M944 217H970" marker-end="url(#ah)"/>
+    <path class="ed" d="M944 271H970" marker-end="url(#ah)"/>
+    <path class="ed" d="M944 323H970" marker-end="url(#ah)"/>
+    <path class="ed" d="M930 492H970" marker-end="url(#ah)"/>
+
+    <rect class="bx" x="130" y="572" width="256" height="60" rx="8"/><text class="bt" x="144" y="596">Operational DB</text><text class="bs" x="144" y="616">facts · drafts · outbox · consent</text>
+    <rect class="bx" x="402" y="572" width="256" height="60" rx="8"/><text class="bt" x="416" y="596">Knowledge store</text><text class="bs" x="416" y="616">scheme versions · chunks · vectors</text>
+    <rect class="bx" x="674" y="572" width="256" height="60" rx="8"/><text class="bt" x="688" y="596">Blob store, encrypted</text><text class="bs" x="688" y="616">documents · audio · PDFs · G.O.s</text>
+    <rect class="bx" x="130" y="652" width="256" height="60" rx="8"/><text class="bt" x="144" y="676">Cache</text><text class="bs" x="144" y="696">kv table now, Valkey later</text>
+    <rect class="bx" x="402" y="652" width="256" height="60" rx="8"/><text class="bt" x="416" y="676">Analytics · DuckDB</text><text class="bs" x="416" y="696">district view · impact preview</text>
+    <rect class="bx" x="674" y="652" width="256" height="60" rx="8"/><text class="bt" x="688" y="676">Audit log</text><text class="bs" x="688" y="696">append-only, hash-chained</text>
+
+    <g>
+     <circle class="bg" cx="282" cy="18" r="10"/><text class="bn" x="282" y="22">9</text>
+     <circle class="bg" cx="306" cy="18" r="10"/><text class="bn" x="306" y="22">1</text>
+     <circle class="bg" cx="716" cy="118" r="10"/><text class="bn" x="716" y="122">2</text>
+     <circle class="bg" cx="350" cy="364" r="10"/><text class="bn" x="350" y="368">3</text>
+     <circle class="bg" cx="374" cy="364" r="10"/><text class="bn" x="374" y="368">8</text>
+     <circle class="bg" cx="242" cy="250" r="10"/><text class="bn" x="242" y="254">4</text>
+     <circle class="bg" cx="376" cy="250" r="10"/><text class="bn" x="376" y="254">5</text>
+     <circle class="bg" cx="510" cy="250" r="10"/><text class="bn" x="510" y="254">6</text>
+     <circle class="bg" cx="644" cy="250" r="10"/><text class="bn" x="644" y="254">7</text>
+    </g>
+   </svg>
+   </div>
+   <p class="hint">Scroll sideways to see the whole map.</p>
+   <figcaption>Saffron numbers mark the nine stations of one voice turn, explained in the next section. Every engine reads and writes the stores below it. The department portal is a separate service with its own database, so "filed" means a write crossed a service boundary.</figcaption>
+  </figure>
+  <div class="cols3">
+   <div><h3>Perceive, decide, confirm</h3><p>Language models hear, read and phrase. The rule engine decides, from approved rules with citations. The citizen confirms every risky field. The outbox files exactly once.</p></div>
+   <div><h3>The graph calls tools, not the model</h3><p>There is no free tool-calling on the citizen path. The model returns JSON that code validates; only graph nodes run tools. Text hidden in a document cannot trigger a filing.</p></div>
+   <div><h3>One interface, four drivers</h3><p>Every model sits behind one interface with <code>local</code>, <code>kaggle</code>, <code>api</code> and <code>replay</code> drivers, set in <code>config/models.yaml</code>. Swapping a model is a config line.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="turn">
+ <div class="wrap">
+  <h2>AI does the hard parts; code makes them safe</h2>
+  <div class="cols">
+   <div>
+    <h3 style="margin-top:0">AI's jobs</h3>
+    <ul>
+     <li>Recognising Awadhi, Bhojpuri, Hindi and Urdu speech</li>
+     <li>Pulling facts out of free, vague speech, such as "about one and a half lakh a year"</li>
+     <li>Reading handwriting and scanned documents, with boxes showing where each value came from</li>
+     <li>Drafting eligibility rules from G.O.s, for an officer to approve</li>
+     <li>Answering "how" and "where" questions with citations</li>
+     <li>Speaking every reply in the citizen's dialect</li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Code's jobs</h3>
+    <ul>
+     <li>Deciding eligibility, from approved rules that cite the G.O.</li>
+     <li>Validating every fact, number and claim before the citizen hears it</li>
+     <li>Filing exactly once, with a signed receipt</li>
+    </ul>
+    <p class="note">That split is why no eligibility verdict ever comes from a model, and why every verdict can be re-run and checked.</p>
+   </div>
+  </div>
+  <p>One voice turn passes nine stations. AI models work at four of them: hearing, understanding, composing and speaking. The turn handler transcribes and normalises before the graph runs, so the graph only ever sees text.</p>
+  <figure>
+   <div class="scroll">
+   <svg class="dia mid" viewBox="0 0 1200 200" role="img" aria-label="The nine stations of one voice turn, from speaking to hearing the reply. Only Understand and Compose use the language model.">
+    <rect class="fgo" x="0" y="0" width="136.25" height="200"/>
+    <rect class="fn" x="136.25" y="0" width="132.5" height="200"/>
+    <rect class="fg" x="268.75" y="0" width="265" height="200"/>
+    <rect class="fs" x="533.75" y="0" width="132.5" height="200"/>
+    <rect class="fg" x="666.25" y="0" width="132.5" height="200"/>
+    <rect class="fs" x="798.75" y="0" width="132.5" height="200"/>
+    <rect class="fg" x="931.25" y="0" width="132.5" height="200"/>
+    <rect class="fn" x="1063.75" y="0" width="136.25" height="200"/>
+    <line class="rt" x1="70" y1="80" x2="1130" y2="80"/>
+    <text class="vt" x="70" y="42">Speak</text><text class="vt" x="202.5" y="42">Transcribe</text><text class="vt" x="335" y="42">Normalise</text><text class="vt" x="467.5" y="42">Guard</text><text class="vt" x="600" y="42">Understand</text><text class="vt" x="732.5" y="42">Decide</text><text class="vt" x="865" y="42">Compose</text><text class="vt" x="997.5" y="42">Check</text><text class="vt" x="1130" y="42">Speak back</text>
+    <circle class="stc" cx="70" cy="80" r="16"/><text class="stn" x="70" y="85">1</text>
+    <circle class="stc" cx="202.5" cy="80" r="16"/><text class="stn" x="202.5" y="85">2</text>
+    <circle class="stc" cx="335" cy="80" r="16"/><text class="stn" x="335" y="85">3</text>
+    <circle class="stc" cx="467.5" cy="80" r="16"/><text class="stn" x="467.5" y="85">4</text>
+    <circle class="stc" cx="600" cy="80" r="16"/><text class="stn" x="600" y="85">5</text>
+    <circle class="stc" cx="732.5" cy="80" r="16"/><text class="stn" x="732.5" y="85">6</text>
+    <circle class="stc" cx="865" cy="80" r="16"/><text class="stn" x="865" y="85">7</text>
+    <circle class="stc" cx="997.5" cy="80" r="16"/><text class="stn" x="997.5" y="85">8</text>
+    <circle class="stc" cx="1130" cy="80" r="16"/><text class="stn" x="1130" y="85">9</text>
+    <circle class="tok" cx="70" cy="80" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M0 0H1060"/></circle>
+    <text class="cs" x="70" y="124">PWA microphone</text><text class="cm" x="70" y="142">Opus or MP4</text><text class="tm" x="70" y="168">≈0.3 s</text>
+    <text class="cs" x="202.5" y="124">IndicConformer</text><text class="cm" x="202.5" y="142">CPU, ONNX</text><text class="tm" x="202.5" y="168">≈0.6 s</text>
+    <text class="cs" x="335" y="124">numbers, dialect</text><text class="cm" x="335" y="142">deterministic</text><text class="tm" x="335" y="168">&lt;0.05 s</text>
+    <text class="cs" x="467.5" y="124">rules + screen</text><text class="cm" x="467.5" y="142">distress, scams</text><text class="tm" x="467.5" y="168">&lt;0.05 s</text>
+    <text class="cs" x="600" y="124">Gemma 4 E4B</text><text class="cm" x="600" y="142">one JSON call</text><text class="tm" x="600" y="168">≈1.0 s</text>
+    <text class="cs" x="732.5" y="124">rule engine</text><text class="cm" x="732.5" y="142">no LLM here</text><text class="tm" x="732.5" y="168">&lt;0.01 s</text>
+    <text class="cs" x="865" y="124">templates + glue</text><text class="cm" x="865" y="142">LLM writes glue</text><text class="tm" x="865" y="168">≈0.5 s</text>
+    <text class="cs" x="997.5" y="124">claim validator</text><text class="cm" x="997.5" y="142">names, ₹, dates</text><text class="tm" x="997.5" y="168">&lt;0.01 s</text>
+    <text class="cs" x="1130" y="124">clips + Parler</text><text class="cm" x="1130" y="142">streamed audio</text><text class="tm" x="1130" y="168">≈0.4 s</text>
+   </svg>
+   </div>
+   <p class="hint">Scroll sideways to see all nine stations.</p>
+   <div class="keys"><span><i class="k dev"></i>Device and network</span><span><i class="k spch"></i>Speech model</span><span><i class="k det"></i>Deterministic code</span><span><i class="k llm"></i>Language model</span></div>
+  </figure>
+
+  <div class="cols" style="margin-top:30px">
+   <div>
+    <h3>Latency budget, before measurement</h3>
+    <p class="note">Bars start where the previous stage ends. The red line is the 3.5 s target at p50. These are estimates: <code>tools/vram_check.py</code> and the venue rehearsal replace them with measured p50 and p90.</p>
+    <div class="wf">
+     <div class="wr"><span>Upload over 5G</span><span class="wt"><i class="dev" style="left:0;width:7.5%"></i></span><span class="wv">0.3 s</span></div>
+     <div class="wr"><span>Transcribe</span><span class="wt"><i class="spch" style="left:7.5%;width:15%"></i></span><span class="wv">0.6 s</span></div>
+     <div class="wr"><span>Normalise and guard</span><span class="wt"><i class="det" style="left:22.5%;width:2.5%"></i></span><span class="wv">0.1 s</span></div>
+     <div class="wr"><span>Understand</span><span class="wt"><i class="llm" style="left:25%;width:25%"></i></span><span class="wv">1.0 s</span></div>
+     <div class="wr"><span>Decide</span><span class="wt"><i class="det" style="left:50%;width:.6%"></i></span><span class="wv">0.01 s</span></div>
+     <div class="wr"><span>Compose</span><span class="wt"><i class="llm" style="left:50.3%;width:12.5%"></i></span><span class="wv">0.5 s</span></div>
+     <div class="wr"><span>Check</span><span class="wt"><i class="det" style="left:62.8%;width:.6%"></i></span><span class="wv">0.01 s</span></div>
+     <div class="wr"><span>Voice out and network</span><span class="wt"><i class="spch" style="left:63%;width:10%"></i></span><span class="wv">0.4 s</span></div>
+     <div class="wr tot"><span>Turn, voice to voice</span><span class="wt"><i style="left:0;width:73%"></i></span><span class="wv">2.9 s</span></div>
+     <div class="wr"><span></span><span class="ax"><span style="left:0">0</span><span style="left:25%">1 s</span><span style="left:50%">2 s</span><span style="left:75%">3 s</span><span class="tg" style="left:87.5%">3.5</span><span style="left:100%">4 s</span></span><span></span></div>
+    </div>
+    <p class="note">Understand is the biggest item. Its JSON output is kept to about 60 tokens (short keys, changed facts only), and every call shares one cached prompt prefix, so Ollama only processes the new tokens of each call.</p>
+   </div>
+   <div>
+    <h3>What the model sees on every call</h3>
+    <div class="sb" aria-hidden="true"><span class="spch" style="width:15%"></span><span style="width:10%;background:var(--navy);opacity:.75"></span><span style="width:35%;background:var(--navy);opacity:.55"></span><span style="width:15%;background:var(--navy);opacity:.35"></span><span class="llm" style="width:7.5%"></span><span style="width:12.5%;background:var(--sf);opacity:.7"></span><span style="width:5%;background:var(--sf);opacity:.45"></span></div>
+    <div class="brk">Shared prefix, byte-identical on every call, cached: ≈3,000 tokens</div>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Block</th><th class="n">Tokens</th><th>Contents</th></tr></thead>
+     <tbody>
+      <tr><td>System rules</td><td class="n">≈600</td><td>Role, "never state a verdict", output rules, safety</td></tr>
+      <tr><td>JSON schemas</td><td class="n">≈400</td><td>Understand, compose, RAG answer and document schemas, all in every call</td></tr>
+      <tr><td>Scheme catalogue</td><td class="n">≈1,400</td><td>Scheme ids, names and aliases in 5 languages, and the fact paths each rule reads</td></tr>
+      <tr><td>Dialect glossary</td><td class="n">≈600</td><td>Awadhi and Bhojpuri words mapped to Hindi; number words</td></tr>
+      <tr><td>Session summary</td><td class="n">≈300</td><td>Members as m1–m5 with relation, age band and gender; known facts and their source; the pending question</td></tr>
+      <tr><td>Last four turns</td><td class="n">≈500</td><td>Recent messages, trimmed</td></tr>
+      <tr><td>Task and utterance</td><td class="n">≈200</td><td>Which job this call does, then the normalised text</td></tr>
+     </tbody>
+    </table></div>
+    <p class="note">The model never sees names, Aadhaar numbers, account numbers or the Family ID. Members are m1 to m5; templates put names back after generation.</p>
+   </div>
+  </div>
+
+  <h3>Worked example: the opening line of the demo, in Awadhi</h3>
+  <p class="note">Example values. The dialect lines are drafts until our native speaker records them.</p>
+  <div class="cols">
+   <div>
+    <ol>
+     <li><b>Speak.</b> हमार मनई दुई साल पहिले गुजर गए। दुई बिटिया हैं। हमरे खातिर कौनो योजना है का? ("My husband passed away two years ago. I have two daughters. Is there any scheme for me?")</li>
+     <li><b>Transcribe.</b> IndicConformer returns Devanagari text and a confidence. Below the threshold, the assistant asks the citizen to repeat.</li>
+     <li><b>Normalise.</b> Number words become tagged values (दुई → 2, डेढ़ लाख → 1,50,000). The glossary maps हमार मनई to मेरे पति. Unicode is normalised to NFC.</li>
+     <li><b>Guard.</b> Rules for distress, abuse, "pay a fee to apply" scams and injected instructions, with an optional Prompt Guard score. A hit goes straight to a reviewed template with the helpline, with no model call.</li>
+     <li><b>Understand.</b> One JSON call returns the intent, the facts with the words they came from, and a search query when the intent is a question.</li>
+     <li><b>Decide.</b> <code>parivar_scan</code> evaluates every member against every scheme. Widow pension for m1 is <code>NEEDS_INFO</code>; income is missing. Asking about income resolves the most open pairs, so that is the next question.</li>
+     <li><b>Compose.</b> The question comes from a reviewed Awadhi template; the model writes at most one connecting sentence.</li>
+     <li><b>Check.</b> The claim validator finds every scheme name, ₹ amount and date in the reply and checks each against this turn's engine result. Anything unsupported drops the reply to template-only text.</li>
+     <li><b>Speak back.</b> Fixed phrases, numbers and names play as pre-rendered clips; new text goes to Parler-TTS on Kaggle, then Bhashini.</li>
+    </ol>
+   </div>
+   <div>
+    <div class="cb"><div class="cbh"><span>Understand output (turn 1)</span><button class="copy" data-for="c1">Copy</button></div><pre><code id="c1">{
+  "intent": "discover",
+  "lang": "awa",
+  "facts": [
+    {"path": "m1.marital_status", "value": "widowed",
+     "span": "हमार मनई दुई साल पहिले गुजर गए", "conf": 0.9},
+    {"path": "family.daughters_count", "value": 2,
+     "span": "दुई बिटिया", "conf": 0.95}
+  ],
+  "scheme_hint": null,
+  "query_hi": null
+}</code></pre></div>
+    <p class="note">Turn 2: "साल भर मा डेढ़ लाख के आसपास।" The normaliser reads "about ₹1.5 lakh" as the interval ₹1,35,000–1,65,000. Income is a tier-2 field, so the assistant reads it back before using it.</p>
+    <div class="cb"><div class="cbh"><span>Engine result (turn 2)</span><button class="copy" data-for="c2">Copy</button></div><pre><code id="c2">{
+  "member_id": "m1", "scheme_id": "widow_pension",
+  "rule_version": "2026-12-08.1", "verdict": "ELIGIBLE",
+  "trace": [
+    {"clause": "widowed", "fact": "stated", "result": true},
+    {"clause": "age_18", "fact": "registry: 36", "result": true},
+    {"clause": "income", "fact": "[135000, 165000]",
+     "rule": "&lt;= 200000", "result": true,
+     "cite": {"go": "&lt;G.O. no.&gt;", "para": "&lt;para&gt;"}}
+  ]
+}</code></pre></div>
+    <p class="note">The whole interval is under the ₹2,00,000 limit, so the verdict holds without an exact figure. That is why the engine uses intervals.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="build">
+ <div class="wrap">
+  <h2>What four people build in 24 hours, and what we leave out</h2>
+  <p>About 56 build hours remain once sleep, meals, check-ins and the final freeze are counted. The must-haves take about 40 of them, so the golden path runs by hour 14 and the rest goes to the should-haves, in order.</p>
+  <div class="scope">
+   <div><h3>Must have</h3><ul>
+    <li>Hindi and Awadhi voice</li>
+    <li>Mock Family ID with 3 demo families, plus 2,000 synthetic families for the batch view</li>
+    <li>5 schemes as approved, cited rules: widow, old-age and Divyang pensions, Kanya Sumangala and PM-KISAN</li>
+    <li><code>parivar_scan</code> and choosing the next question</li>
+    <li>2 document types: income certificate and bank passbook</li>
+    <li>The official form filled in as a PDF, read back to the citizen and approved with consent</li>
+    <li>Mock filing, a signed QR receipt and a page to verify it</li>
+   </ul></div>
+   <div><h3>Should have</h3><ul>
+    <li>Bhojpuri and Urdu voice</li>
+    <li>RAG for "how" and "where" questions</li>
+    <li>The Why panel with G.O. citations</li>
+    <li>A minimal admin screen: approve a pre-drafted DEMO G.O. rule, see the impact preview, send the alert</li>
+    <li>Assisted mode for a CSC operator or Anganwadi worker</li>
+    <li>The other 5 schemes</li>
+   </ul></div>
+   <div><h3>Stretch</h3><ul>
+    <li>The MCP server</li>
+    <li>The full officer console, with side-by-side clause review</li>
+    <li>Drafting a rule from an uploaded G.O., live</li>
+    <li>The district dashboard</li>
+   </ul></div>
+   <div><h3>Out of scope</h3><ul>
+    <li>Real Family ID, DigiLocker and e-District, mocked behind the real interfaces</li>
+    <li>WhatsApp and IVR</li>
+    <li>Postgres and Valkey</li>
+    <li>The live Kaggle tier; voice clips are pre-rendered before the event</li>
+   </ul></div>
+  </div>
+  <h3>Four checkpoints, one owner per area</h3>
+  <p class="note">A leads the backend and graph, B the AI pipelines, C the frontend, and D the data, rules, demo and pitch.</p>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Hours</th><th>Build</th><th>Checkpoint</th></tr></thead>
+   <tbody>
+    <tr><td class="nw">0–6</td><td>Contracts, SSE, replay wrapper, rule engine and persona tests (A); Hindi and Awadhi speech bake-off on 20 recorded clips (B); app shell, chat and push-to-talk (C); registry with the 3 demo families and the first 3 schemes (D)</td><td>"Hello, Awadhi": speak, see the transcript, hear an Awadhi reply; rule tests pass</td></tr>
+    <tr><td class="nw">6–14</td><td>Full graph with both interrupts, document pipeline, form PDF, outbox, receipt and verify page (A, B); confirmation cards, camera, review screen and receipt (C); the last 2 schemes, Hindi and Awadhi explanations, eval sets labelled (D)</td><td>The golden path runs end to end in Awadhi. Record backup video v1</td></tr>
+    <tr><td class="nw">14–20</td><td>Should-haves in order: admin approval and impact preview, Why panel, RAG, Bhojpuri and Urdu voice, assisted mode; then stretch. Evals run and published</td><td>Feature freeze at hour 20</td></tr>
+    <tr><td class="nw">20–24</td><td>Bug fixes only; replay cache warmed; 5 timed rehearsals; backup video v2 recorded after the freeze</td><td>The presenter sleeps for 2 hours</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:18px">
+   <div><h3>Prepared before the event</h3><ul>
+    <li>Official G.O. and portal PDFs for the 10 schemes, with their SHA-256</li>
+    <li>The Awadhi and Bhojpuri glossary and the reviewed reply templates</li>
+    <li>Voice clips for every fixed line, number and demo name</li>
+    <li>Recorded eval clips, 30 hand-filled fake documents and the screen designs</li>
+    <li>The test PC, set up and measured with <code>tools/vram_check.py</code></li>
+   </ul></div>
+   <div><h3>Coded on site</h3><ul>
+    <li>Every line of product code, from the hour-0 skeleton</li>
+    <li>The rules, encoded from the prepared G.O.s, unless the organisers allow pre-encoded data</li>
+   </ul>
+   <p class="note">Before the event we confirm with the organisers that pre-encoded scheme data, recorded clips and prepared assets are allowed.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="differ">
+ <div class="wrap">
+  <h2>Others help citizens find schemes; Parivar Setu files the application</h2>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>What exists</th><th>What it does</th><th>Where it stops</th></tr></thead>
+   <tbody>
+    <tr><td>myScheme (Government of India)</td><td>National search and eligibility check across central and state schemes</td><td>It doesn't know the family, and the citizen still applies on each department's portal</td></tr>
+    <tr><td>Haqdarshak</td><td>An app that trained field agents use to screen citizens for schemes and help them apply</td><td>Help depends on an agent, and eligibility comes from a screening questionnaire, not the Family ID record</td></tr>
+    <tr><td>Jugalbandi (Microsoft, AI4Bharat, OpenNyAI)</td><td>A WhatsApp chatbot that answers scheme questions by voice or text in Indian languages, using AI4Bharat models</td><td>It answers questions; it doesn't decide from cited rules or file an application</td></tr>
+    <tr><td>CSCs and cyber cafés</td><td>Operators fill in forms for citizens</td><td>Paid per service, and only as good as the operator's knowledge of each scheme</td></tr>
+   </tbody>
+  </table></div>
+  <h3>What is different about our approach</h3>
+  <ol>
+   <li><b>A proactive scan of the whole family</b> from Family ID, with no questionnaire.</li>
+   <li><b>Interval eligibility from vague spoken facts</b>, plus choosing the most useful next question.</li>
+   <li><b>Rules drafted by an LLM from G.O.s</b>, then persona-tested, officer-approved and cited.</li>
+   <li><b>It ends in a filed application</b>, with a receipt anyone can verify.</li>
+   <li><b>An MCP server</b> gives 1076 helpline and CSC agents the same answers as the app.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="models">
+ <div class="wrap">
+  <h2>One open model per job, tried on our GPU first</h2>
+  <p>Every model is licence-checked open weights that the State can deploy on its own or IndiaAI GPUs, with no per-call fees. In the build, each job runs on our GPU first, then on an optional Kaggle GPU, then on hosted APIs, then on recorded replay. A job moves to the next tier only when a tier is missing its keys, fails its 800 ms health check, or errors; the failed tier is retried after 60 seconds. The Kaggle and API tiers only ever see synthetic data. In production, citizen data stays on State GPUs, and hosted APIs are used only for jobs with no personal data.</p>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Job</th><th>1 · Our GPU (test PC)</th><th>2 · Kaggle, 2 × T4 (optional)</th><th>3 · Hosted API</th><th>Production, State GPUs</th></tr></thead>
+   <tbody>
+    <tr><td>Understand a turn: intent, facts, search query</td><td>Gemma 4 E4B, 4-bit QAT, Ollama, 6.1 GB VRAM</td><td>Gemma 4 26B A4B (4-bit QAT, 16 GB) or Sarvam-30B (official 4-bit build, 19.6 GB), whichever wins on the dialect set</td><td>Groq: Llama 3.3 70B, then gpt-oss-120b; then Gemini Flash-Lite</td><td>Bake-off: Sarvam-30B, Gemma 4 31B, gpt-oss-120b, served with vLLM</td></tr>
+    <tr><td>Compose replies and cited RAG answers</td><td>The same model and prefix</td><td>The same</td><td>The same</td><td>The bake-off winner</td></tr>
+    <tr><td>Read a document: fields as JSON with boxes</td><td>Gemma 4 E4B (it reads images, so no second model on the GPU)</td><td>Gemma 4 26B A4B; if Sarvam-30B (text only) wins the LLM slot, Gemma 4 12B (7.2 GB) beside it, about 27 GB of 32</td><td>Gemini Flash-Lite; Llama 4 Scout on Groq</td><td>Gemma 4 31B</td></tr>
+    <tr><td>Second read of handwritten fields</td><td>TrOCR base (Microsoft, MIT) on the CPU, 1.3 GB RAM, for Latin script and digits</td><td>Gemma 4 26B A4B on a tight crop, for Devanagari fields</td><td>Gemini Flash-Lite on a tight crop</td><td>TrOCR plus Gemma 4 31B</td></tr>
+    <tr><td>Speech to text</td><td>IndicConformer 600M (AI4Bharat, MIT) on the CPU, 2.4 GB RAM</td><td>IndicConformer on the GPU</td><td>Bhashini ASR (with the IISc Bhojpuri model); Whisper large-v3-turbo on Groq</td><td>IndicConformer or IndicWhisper, whichever wins; fine-tuned on Vaani</td></tr>
+    <tr><td>Voice</td><td>Pre-rendered clips, joined at run time</td><td>Indic Parler-TTS (Apache-2.0), live</td><td>Bhashini TTS</td><td>Veena for Devanagari, Indic Parler-TTS for Urdu</td></tr>
+    <tr><td>Search embeddings</td><td>multilingual-e5-large-instruct (Microsoft, MIT) on the CPU, 2.2 GB RAM</td><td>None: the index needs one model</td><td>None</td><td>The same model</td></tr>
+    <tr><td>Rerank (optional)</td><td>mMiniLMv2 cross-encoder trained on mMARCO, about 118M parameters, on the CPU</td><td>None</td><td>None</td><td>The same, if it earns its place</td></tr>
+    <tr><td>Draft rules from a G.O. (offline; an officer approves)</td><td>Skipped: too small for this job</td><td>Gemma 4 26B A4B</td><td>gpt-oss-120b on Groq at high reasoning effort, as a cross-check</td><td>gpt-oss-120b or Sarvam-105B</td></tr>
+    <tr><td>Explanations and FAQs in 5 languages (offline; a person reviews)</td><td>None</td><td>Gemma 4 26B A4B writes Hindi, Awadhi and Bhojpuri; Sarvam-Translate (Gemma 3 4B fine-tune, GPL-3.0) makes the Urdu and English versions</td><td>Groq, if Kaggle is out of quota</td><td>The bake-off winner; Sarvam-Translate or IndicTrans2 for translation</td></tr>
+    <tr><td>Injection screen (optional)</td><td>Llama Prompt Guard 2, 86M, on the CPU</td><td>None</td><td>None</td><td>The same, after a licence check</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:22px">
+   <div>
+    <h3>The 8 GB budget on the test GPU</h3>
+    <div class="sb" role="img" aria-label="VRAM: desktop 0.6 GB, Gemma 4 E4B weights 6.1 GB, KV cache 0.1 GB, Ollama and CUDA 0.6 GB, about 0.6 GB spare of 8 GB"><span class="dev" style="width:7.5%"></span><span class="llm" style="width:76.25%"></span><span style="width:1.25%;background:var(--sfi)"></span><span class="spch" style="width:7.5%"></span><span class="spare" style="width:7.5%"></span></div>
+    <div class="sbl"><span><i class="k dev"></i>Desktop and browser <b>≈0.6 GB</b></span><span><i class="k llm"></i>Gemma 4 E4B weights <b>6.1 GB</b></span><span><i class="k" style="background:var(--sfi)"></i>KV cache at 8K <b>≈0.1 GB</b></span><span><i class="k spch"></i>Ollama and CUDA <b>≈0.6 GB</b></span><span><i class="k spare" style="border:1px solid var(--line)"></i>Spare <b>≈0.6 GB</b></span></div>
+    <p class="note" style="margin-top:10px">Gemma 4 E4B's cache stays tiny because its last 18 layers reuse earlier keys and values and most others use a 512-token window. If the measurement says it doesn't fit, the local LLM switches to <code>gemma4:e2b-it-qat</code> (4.3 GB) or goes straight to Kaggle.</p>
+   </div>
+   <div>
+    <h3>On the CPU and in RAM (32 GB)</h3>
+    <div class="tw"><table>
+     <thead><tr><th>Model</th><th class="n">Parameters</th><th class="n">RAM</th></tr></thead>
+     <tbody>
+      <tr><td>IndicConformer</td><td class="n">≈600M</td><td class="n">2.4 GB</td></tr>
+      <tr><td>multilingual-e5-large-instruct</td><td class="n">560M</td><td class="n">2.2 GB</td></tr>
+      <tr><td>TrOCR base handwritten</td><td class="n">334M</td><td class="n">1.3 GB</td></tr>
+      <tr><td>Reranker, if kept</td><td class="n">≈118M</td><td class="n">≈0.5 GB</td></tr>
+      <tr><td>Total</td><td class="n"></td><td class="n">≈6.4 GB</td></tr>
+     </tbody>
+    </table></div>
+    <div class="cb"><div class="cbh"><span>config/models.yaml (excerpt)</span><button class="copy" data-for="c3">Copy</button></div><pre><code id="c3">order: [local, kaggle, api, replay]
+health:
+  timeout_ms: 800        # a slower tier is skipped for this call
+  retry_after_s: 60      # a failed tier is tried again after this long
+capabilities:
+  llm:
+    local:  { provider: ollama, model: "gemma4:e4b-it-qat", num_ctx: 8192 }
+    kaggle: { provider: ollama, model: "gemma4:26b-a4b-it-qat", num_ctx: 16384 }
+    api:
+      - { provider: groq, model: llama-3.3-70b-versatile }
+      - { provider: groq, model: openai/gpt-oss-120b }
+      - { provider: gemini, model: gemini-flash-lite }</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rag">
+ <div class="wrap">
+  <h2>RAG answers "how" and "where" from cited clauses; it never decides eligibility</h2>
+  <p>"Where do I get an income certificate?" goes to RAG. "Am I eligible?" goes to the rule engine. The corpus is small (about 3,000 chunks for 10 schemes, an estimate), so the whole index lives in memory and is rebuilt per scheme on every approval.</p>
+
+  <h3>What goes in</h3>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Source</th><th>Example</th><th>Becomes</th><th class="n">For 10 schemes</th></tr></thead>
+   <tbody>
+    <tr><td>G.O.s and notifications</td><td>The Kanya Sumangala G.O.; the 2026-27 pre-matric notification</td><td>Clause chunks with paragraph citations</td><td class="n">≈40 PDFs</td></tr>
+    <tr><td>Portal FAQs and help pages</td><td>sspy-up.gov.in and scholarship.up.gov.in FAQs</td><td>One chunk per question and answer</td><td class="n">≈15 pages</td></tr>
+    <tr><td>Procedure guides, written by the team and reviewed</td><td>Income certificate on e-District; DBT seeding; Aadhaar update</td><td>One chunk per task, citing the official page</td><td class="n">≈20 guides</td></tr>
+    <tr><td>Reviewed FAQ answers</td><td>"Where do I apply for widow pension?"</td><td>Served word for word, matched before any generation</td><td class="n">≈20 per scheme</td></tr>
+    <tr><td>Office and CSC directory</td><td>Block offices and CSCs by district</td><td>SQL rows filtered by district; not embedded</td><td class="n">1 table</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Ingestion: from a G.O. to an indexed clause</h3>
+  <figure>
+   <div class="scroll">
+   <svg class="dia" viewBox="0 0 1200 214" role="img" aria-label="Ingestion pipeline: source, fingerprint, font check, structure, chunk, embed, index. Legacy-font pages detour through Unicode conversion or VLM OCR.">
+    <g>
+     <rect class="bx" x="4" y="30" width="150" height="78" rx="8"/><text class="bt" x="16" y="54">Source</text><text class="bs" x="16" y="74">G.O. PDF, FAQ page,</text><text class="bs" x="16" y="92">procedure guide</text>
+     <rect class="bx" x="178" y="30" width="150" height="78" rx="8"/><text class="bt" x="190" y="54">Fingerprint</text><text class="bs" x="190" y="74">sha256, stored once</text><text class="bs" x="190" y="92">in the blob store</text>
+     <rect class="bx" x="352" y="30" width="150" height="78" rx="8"/><text class="bt" x="364" y="54">Font check</text><text class="bs" x="364" y="74">Kruti Dev and other</text><text class="bs" x="364" y="92">legacy encodings</text>
+     <rect class="bx" x="526" y="30" width="150" height="78" rx="8"/><text class="bt" x="538" y="54">Structure</text><text class="bs" x="538" y="74">paras 1., (क), (ii),</text><text class="bs" x="538" y="92">tables, headings</text>
+     <rect class="bx" x="700" y="30" width="150" height="78" rx="8"/><text class="bt" x="712" y="54">Chunk</text><text class="bs" x="712" y="74">a clause per chunk</text><text class="bs" x="712" y="92">plus a header</text>
+     <rect class="bx" x="874" y="30" width="150" height="78" rx="8"/><text class="bt" x="886" y="54">Embed</text><text class="bs" x="886" y="74">e5 on the CPU,</text><text class="bs" x="886" y="92">cached by sha256</text>
+     <rect class="bx" x="1048" y="30" width="148" height="78" rx="8"/><text class="bt" x="1060" y="54">Index</text><text class="bs" x="1060" y="74">bm25s + vectors,</text><text class="bs" x="1060" y="92">new version, swap</text>
+     <path class="ed" d="M154 69H176" marker-end="url(#ah)"/><path class="ed" d="M328 69H350" marker-end="url(#ah)"/><path class="ed" d="M502 69H524" marker-end="url(#ah)"/><path class="ed" d="M676 69H698" marker-end="url(#ah)"/><path class="ed" d="M850 69H872" marker-end="url(#ah)"/><path class="ed" d="M1024 69H1046" marker-end="url(#ah)"/>
+     <rect class="bx" x="352" y="150" width="324" height="56" rx="8" style="fill:var(--ts)"/><text class="bt" x="364" y="172">Legacy font: convert to Unicode,</text><text class="bs" x="364" y="192">or rasterise and read it with the VLM</text>
+     <path class="ed" d="M410 108V148" marker-end="url(#ah)"/><text class="lb" x="416" y="134">legacy</text>
+     <path class="ed" d="M620 150V110" marker-end="url(#ah)"/><text class="lb" x="626" y="134">Unicode text</text>
+     <text class="lb" x="700" y="134">On approval, only changed clauses</text><text class="lb" x="700" y="152">run the last three steps again.</text>
+    </g>
+   </svg>
+   </div>
+   <p class="hint">Scroll sideways to see the whole pipeline.</p>
+  </figure>
+
+  <div class="cols" style="margin-top:20px">
+   <div>
+    <h3>Chunking: the clause is the unit, because the clause is the citation</h3>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Source</th><th>Unit</th><th>Size</th><th>Rule</th></tr></thead>
+     <tbody>
+      <tr><td>G.O. clause</td><td>One numbered para or sub-para</td><td>120–380 tokens</td><td>Never cross a para number. Split a long clause at । or ; and repeat one sentence. Merge short sibling sub-clauses under their parent.</td></tr>
+      <tr><td>G.O. table</td><td>A group of rows</td><td>≤ 380 tokens</td><td>Repeat the column headers in every chunk, so "₹46,080 (rural)" keeps its meaning.</td></tr>
+      <tr><td>FAQ</td><td>One question with its answer</td><td>≤ 380 tokens</td><td>The question stays in the text, so a citizen's question matches it directly.</td></tr>
+      <tr><td>Procedure</td><td>One task's steps</td><td>≤ 380 tokens</td><td>Steps keep their numbers; one step of overlap when a task is split.</td></tr>
+     </tbody>
+    </table></div>
+    <p class="note">Tokens are counted with e5's own tokenizer (XLM-RoBERTa). The model reads at most 512 tokens, header included, so 380 leaves room for the header. Generic splitters cut clauses in half, which breaks citations.</p>
+    <p>Each chunk gets a <b>context header</b> before it is embedded and indexed: scheme name in Hindi and English, section, G.O. number, paragraph and the date it took effect. "आय सीमा ₹3 लाख" means nothing on its own; with the header, it belongs to one scheme and one paragraph. Citizens never see the header.</p>
+   </div>
+   <div>
+    <div class="cb"><div class="cbh"><span>One chunk record (illustrative)</span><button class="copy" data-for="c4">Copy</button></div><pre><code id="c4">{
+  "chunk_id": "sha256:9f2c…",
+  "kind": "clause",
+  "scheme_id": "ksy",
+  "version": "2026-12-08.1",
+  "source": {"sha256": "…", "go": "&lt;G.O. no.&gt;",
+             "para": "4(ii)", "page": 2},
+  "header": "योजना: मुख्यमंत्री कन्या सुमंगला योजना (Kanya Sumangala) | भाग: पात्रता | G.O. &lt;G.O. no.&gt; अनुच्छेद 4(ii) | लागू: 1 अप्रैल 2024 से",
+  "text": "लाभार्थी के परिवार की वार्षिक आय अधिकतम ₹3 लाख हो।",
+  "tokens": 61,
+  "lang": "hi"
+}</code></pre></div>
+    <h3>Embedding strategy</h3>
+    <ul>
+     <li><b>One model everywhere:</b> multilingual-e5-large-instruct, 1024 dimensions. Query and passage vectors must come from the same model, so it has no Kaggle or API fallback; it runs on the CPU in every tier.</li>
+     <li><b>Asymmetric prompts:</b> passages are embedded as header plus text, with no instruction. Queries get <code>Instruct: Given a citizen's question about a UP welfare scheme, retrieve the passage that answers it\nQuery: …</code></li>
+     <li><b>Exact search:</b> vectors are L2-normalised float32, so cosine is a dot product. 3,000 × 1024 × 4 bytes is about 12 MB, searched in milliseconds with numpy. No vector database until the corpus passes about 100,000 chunks.</li>
+     <li><b>Cached by content:</b> each vector is keyed by sha256 of model, header and text, so a rule change re-embeds only the clauses that changed.</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3>Retrieval: two lanes, one fusion, a gate, then a checked answer</h3>
+  <figure>
+   <div class="scroll">
+   <svg class="dia" viewBox="0 0 1200 340" role="img" aria-label="Retrieval: the standalone query first checks reviewed FAQs; otherwise BM25 and dense search run in parallel, fuse with RRF, are optionally reranked, pass a confidence gate, and the generated answer is checked by the claim validator. Low confidence abstains.">
+    <rect class="bx" x="16" y="132" width="150" height="72" rx="8"/><text class="bt" x="28" y="156">Standalone query</text><text class="bs" x="28" y="176">Hindi and English,</text><text class="bs" x="28" y="194">from understand</text>
+    <rect class="bx" x="196" y="132" width="150" height="72" rx="8"/><text class="bt" x="208" y="156">Reviewed FAQ?</text><text class="bs" x="208" y="176">cosine ≥ 0.92 and</text><text class="bs" x="208" y="194">the same scheme</text>
+    <rect class="bx" x="196" y="16" width="150" height="60" rx="8" style="fill:var(--tg)"/><text class="bt" x="208" y="40">Serve it as is</text><text class="bs" x="208" y="60">reviewed, no LLM</text>
+    <path class="ed" d="M166 168H194" marker-end="url(#ah)"/>
+    <path class="ed" d="M271 132V78" marker-end="url(#ah)"/><text class="lb" x="277" y="110">yes</text>
+    <path class="ed" d="M346 168H366V108H384" marker-end="url(#ah)"/><path class="ed" d="M366 168V214H384" marker-end="url(#ah)"/><text class="lb" x="348" y="188">no</text>
+    <text class="lb" x="386" y="60">both lanes keep only: this scheme, the active version, in force today</text>
+    <rect class="bx" x="386" y="72" width="210" height="72" rx="8"/><text class="bt" x="398" y="96">BM25 (bm25s)</text><text class="bs" x="398" y="116">Hindi tokens + glossary</text><text class="bs" x="398" y="134">top 30</text>
+    <rect class="bx" x="386" y="178" width="210" height="72" rx="8"/><text class="bt" x="398" y="202">Dense (e5, 1024-d)</text><text class="bs" x="398" y="222">Hindi and English vectors</text><text class="bs" x="398" y="240">top 30</text>
+    <rect class="bx" x="386" y="274" width="210" height="56" rx="8" style="fill:var(--tgo)"/><text class="bt" x="398" y="296">Index in memory</text><text class="bs" x="398" y="316">≈3,000 chunks · ≈12 MB</text>
+    <path class="ed" d="M491 274V252" marker-end="url(#ah)"/>
+    <path class="ed" d="M596 108H616V168H634" marker-end="url(#ah)"/><path class="ed" d="M596 214H616V168"/>
+    <rect class="bx" x="636" y="132" width="150" height="72" rx="8"/><text class="bt" x="648" y="156">Fuse (RRF)</text><text class="bs" x="648" y="176">k = 60</text><text class="bs" x="648" y="194">top 20</text>
+    <rect class="bx dash" x="816" y="132" width="160" height="72" rx="8"/><text class="bt" x="828" y="156">Rerank (optional)</text><text class="bs" x="828" y="176">cross-encoder, CPU</text><text class="bs" x="828" y="194">top 5</text>
+    <rect class="bx" x="1006" y="132" width="178" height="72" rx="8"/><text class="bt" x="1018" y="156">Confidence gate</text><text class="bs" x="1018" y="176">best score ≥ τ and</text><text class="bs" x="1018" y="194">the scheme in scope</text>
+    <path class="ed" d="M786 168H814" marker-end="url(#ah)"/><path class="ed" d="M976 168H1004" marker-end="url(#ah)"/>
+    <rect class="bx" x="1006" y="16" width="178" height="60" rx="8" style="fill:var(--ts)"/><text class="bt" x="1018" y="40">Say so plainly</text><text class="bs" x="1018" y="60">1076 helpline + portal</text>
+    <path class="ed" d="M1095 132V78" marker-end="url(#ah)"/><text class="lb" x="1101" y="110">no</text>
+    <rect class="bx" x="1006" y="262" width="178" height="72" rx="8"/><text class="bt" x="1018" y="286">Generate</text><text class="bs" x="1018" y="306">LLM reads 5 chunks,</text><text class="bs" x="1018" y="324">cites every sentence</text>
+    <path class="ed" d="M1095 204V260" marker-end="url(#ah)"/><text class="lb" x="1101" y="238">yes</text>
+    <rect class="bx" x="816" y="262" width="160" height="72" rx="8"/><text class="bt" x="828" y="286">Claim validator</text><text class="bs" x="828" y="306">cites exist; numbers</text><text class="bs" x="828" y="324">appear in the chunk</text>
+    <rect class="bx" x="636" y="262" width="150" height="72" rx="8" style="fill:var(--tg)"/><text class="bt" x="648" y="286">Answer</text><text class="bs" x="648" y="306">with G.O. para chips</text><text class="bs" x="648" y="324">≤ 120 words</text>
+    <path class="ed" d="M1006 298H978" marker-end="url(#ah)"/><path class="ed" d="M816 298H788" marker-end="url(#ah)"/>
+   </svg>
+   </div>
+   <p class="hint">Scroll sideways to see the whole flow.</p>
+   <figcaption>Both lanes read the same in-memory index. Sentences that fail the claim validator are dropped; if none remain, the assistant says it doesn't know and gives the helpline and the portal link.</figcaption>
+  </figure>
+
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Step</th><th>Setting</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>Query</td><td>Understand writes <code>query_hi</code> and <code>query_en</code>, resolving "उसके लिए" to the scheme in focus</td><td>Spoken follow-ups rarely name the scheme</td></tr>
+    <tr><td>Glossary</td><td>About 300 dialect and synonym pairs (बिटिया → बेटी, पिंसिन → पेंशन, आमदनी ↔ आय) added to the BM25 query</td><td>BM25 matches words, not meaning</td></tr>
+    <tr><td>BM25</td><td>bm25s; NFC and nukta folding; Devanagari-aware tokens; top 30</td><td>Exact terms: scheme names, document names, amounts</td></tr>
+    <tr><td>Dense</td><td>e5 vectors for both queries; the higher score counts; top 30</td><td>Paraphrase and dialect</td></tr>
+    <tr><td>Filters</td><td>Scheme scope from the focus or hint; active version; in force today; chunk kind</td><td>No answer from a superseded G.O.</td></tr>
+    <tr><td>Fusion</td><td>Reciprocal rank fusion, k = 60, top 20</td><td>Needs no score calibration between the lanes</td></tr>
+    <tr><td>Rerank</td><td><code>cross-encoder/mmarco-mMiniLMv2-L12-H384-v1</code>, top 5; kept only if it raises recall@5 on our set</td><td>Small, multilingual, includes Hindi</td></tr>
+    <tr><td>Gate</td><td>Abstain if the best score is under τ or no chunk is from the scoped scheme; τ tuned on the eval set</td><td>"I don't know" beats a wrong office address</td></tr>
+    <tr><td>Generate</td><td>5 chunks, ≤ 1,800 tokens; JSON <code>{sentences: [{text, cites}]}</code>; ≤ 120 words</td><td>Every sentence points at a chunk</td></tr>
+    <tr><td>Validate</td><td>Each sentence cites a chunk it was given; every number, ₹ amount and date appears in a cited chunk; scheme names are in the catalogue</td><td>The model cannot add a fact</td></tr>
+    <tr><td>Evaluate</td><td>60 procedural questions with gold clauses (20 Hindi, 15 Awadhi, 15 Bhojpuri, 10 English), plus 10 with no answer in the corpus</td><td>Recall@5, citation precision, correct abstentions</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="cache">
+ <div class="wrap">
+  <h2>Only deterministic results are cached; personal answers never are</h2>
+  <p>Every cache key contains the version of whatever produced the value, so approving a new rule makes old entries unreachable without a purge. The hackathon keeps the app caches in one SQLite table, <code>kv(key, value, expires_at)</code>, behind a <code>Cache</code> interface; production swaps in Valkey.</p>
+  <p class="note">The full list of caches, with each key, lifetime and what clears it, is in the appendix.</p>
+  <p class="note">Never cached: generated answers about a person, anything holding raw PII, and any answer matched by similarity rather than by exact key. A reviewed FAQ is served by match, but a person wrote it.</p>
+  <h3>What one approval changes</h3>
+  <figure>
+   <div class="scroll">
+   <svg class="dia mid" viewBox="0 0 1200 222" role="img" aria-label="When an officer approves a rule version, five things follow: eligibility keys change, explanations and FAQs regenerate, the RAG index rebuilds, voice clips pre-render, and affected families are re-evaluated and notified.">
+    <rect class="bx" x="430" y="8" width="340" height="60" rx="8" style="fill:var(--tn)"/><text class="bt" x="600" y="32" text-anchor="middle">Officer approves rule v2026-12-08.1</text><text class="bs" x="600" y="52" text-anchor="middle">rule_version and rule_hash change</text>
+    <path class="ed" d="M600 68V96M120 96H1080M120 96V126M360 96V126M600 96V126M840 96V126M1080 96V126"/>
+    <path class="ed" d="M120 120V128" marker-end="url(#ah)"/><path class="ed" d="M360 120V128" marker-end="url(#ah)"/><path class="ed" d="M600 120V128" marker-end="url(#ah)"/><path class="ed" d="M840 120V128" marker-end="url(#ah)"/><path class="ed" d="M1080 120V128" marker-end="url(#ah)"/>
+    <rect class="bx" x="10" y="130" width="220" height="84" rx="8"/><text class="bt" x="22" y="154">Eligibility cache</text><text class="bs" x="22" y="174">keys include rule_version,</text><text class="bs" x="22" y="192">so old entries go unread</text>
+    <rect class="bx" x="250" y="130" width="220" height="84" rx="8"/><text class="bt" x="262" y="154">Explanations and FAQs</text><text class="bs" x="262" y="174">regenerated in 5 languages,</text><text class="bs" x="262" y="192">reviewed before use</text>
+    <rect class="bx" x="490" y="130" width="220" height="84" rx="8"/><text class="bt" x="502" y="154">RAG index</text><text class="bs" x="502" y="174">changed clauses re-embedded,</text><text class="bs" x="502" y="192">new index_version swapped in</text>
+    <rect class="bx" x="730" y="130" width="220" height="84" rx="8"/><text class="bt" x="742" y="154">Voice clips</text><text class="bs" x="742" y="174">new lines pre-rendered on</text><text class="bs" x="742" y="192">Kaggle, content-addressed</text>
+    <rect class="bx" x="970" y="130" width="220" height="84" rx="8"/><text class="bt" x="982" y="154">Affected families</text><text class="bs" x="982" y="174">re-evaluated in DuckDB,</text><text class="bs" x="982" y="192">then notified over SSE</text>
+   </svg>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="schemes">
+ <div class="wrap">
+  <h2>A scheme is versioned data with citations, never code</h2>
+  <p>The model drafts a <code>SchemeRule</code> from the G.O.: clauses in JSONLogic, each with its paragraph, plus the form schema, the conditional document list and boundary personas. Nothing is published until every persona passes and a named officer approves. Every verdict records the rule version, so any past verdict can be re-run.</p>
+  <figure>
+   <div class="scroll">
+   <svg class="dia mid" viewBox="0 0 1200 160" role="img" aria-label="Rule lifecycle: draft, tested, approved, active, superseded. A failed persona test sends the rule back to draft.">
+    <rect class="bx" x="20" y="40" width="180" height="58" rx="8"/><text class="bt" x="34" y="64">Draft</text><text class="bs" x="34" y="84">LLM reads the G.O.</text>
+    <rect class="bx" x="260" y="40" width="180" height="58" rx="8"/><text class="bt" x="274" y="64">Tested</text><text class="bs" x="274" y="84">personas, boundaries</text>
+    <rect class="bx" x="500" y="40" width="180" height="58" rx="8"/><text class="bt" x="514" y="64">Approved</text><text class="bs" x="514" y="84">rule_hash frozen</text>
+    <rect class="bx" x="740" y="40" width="180" height="58" rx="8" style="fill:var(--tg)"/><text class="bt" x="754" y="64">Active</text><text class="bs" x="754" y="84">serves verdicts</text>
+    <rect class="bx" x="980" y="40" width="200" height="58" rx="8"/><text class="bt" x="994" y="64">Superseded</text><text class="bs" x="994" y="84">kept for re-runs</text>
+    <path class="ed" d="M200 69H258" marker-end="url(#ah)"/><text class="lb" x="230" y="30" text-anchor="middle">all personas pass</text>
+    <path class="ed" d="M440 69H498" marker-end="url(#ah)"/><text class="lb" x="470" y="30" text-anchor="middle">a named officer signs</text>
+    <path class="ed" d="M680 69H738" marker-end="url(#ah)"/><text class="lb" x="710" y="30" text-anchor="middle">effective date</text>
+    <path class="ed" d="M920 69H978" marker-end="url(#ah)"/><text class="lb" x="950" y="30" text-anchor="middle">next version active</text>
+    <path class="ed" d="M350 98V128H110V100" marker-end="url(#ah)"/><text class="lb" x="230" y="148" text-anchor="middle">a test fails</text>
+   </svg>
+   </div>
+  </figure>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Artefact</th><th>Lives in</th><th>Keyed by</th><th>Notes</th></tr></thead>
+   <tbody>
+    <tr><td>Source G.O. PDF</td><td>Blob store, write-once</td><td>sha256</td><td>Never edited; an amendment is a new file</td></tr>
+    <tr><td>Rule JSON</td><td><code>scheme_version.rule_json</code>, exported to <code>rules/&lt;id&gt;/&lt;version&gt;.json</code> in git</td><td>scheme_id + version</td><td><code>rule_hash</code> is sha256 of the canonical JSON; git shows officers the diff</td></tr>
+    <tr><td>Clauses and citations</td><td><code>clause</code> table, copied from the rule</td><td>+ clause_id</td><td>A citation chip opens the exact page</td></tr>
+    <tr><td>Personas and results</td><td>In the rule; results in <code>persona_run</code></td><td>+ persona_id</td><td>Publishing is blocked unless all pass</td></tr>
+    <tr><td>Compiled SQL</td><td><code>scheme_version.compiled_sql</code></td><td>version</td><td>DuckDB runs it for the suo motu batch and the impact preview</td></tr>
+    <tr><td>Form schema and documents</td><td>In the rule</td><td>version</td><td>Drive <code>prepare_draft</code> and the document checklist</td></tr>
+    <tr><td>Explanations, 5 languages</td><td><code>explanation</code>, with audio in the blob store</td><td>version + lang + level</td><td>Generated at approval, reviewed by a person</td></tr>
+    <tr><td>Reviewed FAQs</td><td><code>faq</code></td><td>faq_id</td><td>Matched before any RAG generation</td></tr>
+    <tr><td>Chunks and vectors</td><td><code>chunk</code>, <code>embedding</code>, <code>index_version</code></td><td>chunk_id</td><td>Rebuilt for the changed scheme only</td></tr>
+    <tr><td>Verdicts</td><td>Eligibility cache, plus an audit row with the rule version</td><td>facts hash + rule_version</td><td>Re-runnable, so not stored as truth</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="tools">
+ <div class="wrap">
+  <h2>Graph nodes call the tools; the language model only returns JSON</h2>
+  <p>Each tool is a plain function in the service layer, called by a named node. Side effects live in their own nodes, whose idempotency keys come only from state, so a LangGraph replay cannot file twice.</p>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Tool</th><th>Called by</th><th>Side effect</th><th>Sees personal data</th></tr></thead>
+   <tbody>
+    <tr><td><code>asr.transcribe(audio_id, lang)</code></td><td>Turn handler</td><td>None</td><td>Audio, deleted after transcription</td></tr>
+    <tr><td><code>text.normalise(text, lang)</code></td><td>Turn handler</td><td>None</td><td>No</td></tr>
+    <tr><td><code>guard.check(text)</code></td><td><code>guard_in</code></td><td>None</td><td>No</td></tr>
+    <tr><td><code>llm.understand(turn)</code></td><td><code>understand</code></td><td>None</td><td>Pseudonymised summary only</td></tr>
+    <tr><td><code>otp.send</code>, <code>otp.verify</code></td><td><code>load_family</code></td><td>SMS (simulated)</td><td>Mobile number hash</td></tr>
+    <tr><td><code>registry.get_family(family_id)</code></td><td><code>load_family</code>, after OTP</td><td>Read</td><td>Yes; masked before it enters state</td></tr>
+    <tr><td><code>docs.extract(doc_id, doc_type)</code></td><td><code>ingest_doc</code></td><td>None</td><td>Yes, encrypted at rest</td></tr>
+    <tr><td><code>validate.ifsc</code>, <code>.verhoeff</code>, <code>.pin_district</code></td><td><code>ingest_doc</code></td><td>None</td><td>In memory only</td></tr>
+    <tr><td><code>names.match(a, b)</code></td><td><code>ingest_doc</code></td><td>None</td><td>In memory only</td></tr>
+    <tr><td><code>engine.evaluate(scheme_id, facts)</code></td><td><code>parivar_scan</code>, MCP</td><td>None</td><td>Facts only</td></tr>
+    <tr><td><code>engine.next_question(results)</code></td><td><code>ask_missing</code></td><td>None</td><td>No</td></tr>
+    <tr><td><code>rag.search(query, scope)</code></td><td><code>rag_answer</code>, MCP</td><td>None</td><td>No</td></tr>
+    <tr><td><code>forms.render_pdf(draft)</code></td><td><code>final_review</code></td><td>Writes a PDF to the blob store</td><td>Yes</td></tr>
+    <tr><td><code>filing.queue(draft)</code></td><td><code>submit</code></td><td>Outbox row and draft status in one transaction</td><td>Yes, encrypted</td></tr>
+    <tr><td><code>receipt.sign(application)</code></td><td>Outbox worker</td><td>Ed25519 signature</td><td>Masked name</td></tr>
+    <tr><td><code>tts.speak(text, lang)</code></td><td><code>respond</code></td><td>Audio cache</td><td>No</td></tr>
+    <tr><td><code>audit.append(event)</code></td><td>Every side-effect node</td><td>Append-only row</td><td>Hashes only</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>HTTP API</h3>
+  <div class="tw"><table>
+     <thead><tr><th>Method and path</th><th>Purpose</th></tr></thead>
+     <tbody>
+      <tr><td><code>POST /session</code></td><td>Create a guest session; sets the cookie</td></tr>
+      <tr><td><code>POST /turn</code></td><td><code>{text}</code>, <code>{audio_id}</code> or <code>{doc_id}</code>, with an Idempotency-Key header</td></tr>
+      <tr><td><code>POST /resume</code></td><td><code>{interrupt_id, payload}</code> for consent, OTP, confirmation or review</td></tr>
+      <tr><td><code>POST /upload/audio</code>, <code>/upload/doc</code></td><td>Returns <code>{id}</code>; encrypted at rest with a TTL</td></tr>
+      <tr><td><code>GET /stream</code></td><td>The session's SSE stream</td></tr>
+      <tr><td><code>GET /verify/{token}</code></td><td>Public receipt verification</td></tr>
+      <tr><td><code>POST /admin/go</code>, <code>/admin/rules/{id}/approve</code></td><td>Ingest and approve G.O.s</td></tr>
+      <tr><td><code>GET /audit/verify</code></td><td>Recompute the hash chain; returns the first broken row</td></tr>
+      <tr><td><code>DELETE /session</code></td><td>Erase the session and its data</td></tr>
+     </tbody>
+    </table></div>
+  <p class="note">Nodes emit typed UI intents, not HTML, so a WhatsApp or IVR adapter later renders the same intents without touching the graph. The SSE event schema is in the appendix.</p>
+
+  <h3>Outside systems</h3>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>System</th><th>Used for</th><th>Hackathon</th><th>Production</th><th>Credentials</th></tr></thead>
+   <tbody>
+    <tr><td>Family ID (Planning Dept, CeG)</td><td>Members, income, enrolments</td><td>Mock, badged SIMULATED</td><td>Family ID APIs</td><td>Issued by the State</td></tr>
+    <tr><td>DigiLocker, e-District</td><td>Verified certificates</td><td>Not used</td><td>Through API Setu</td><td>Partner keys and citizen consent</td></tr>
+    <tr><td>Department portals</td><td>Filing</td><td>Mock service with its own database</td><td>Each department's API</td><td>Idempotency-Key on every call</td></tr>
+    <tr><td>Ollama</td><td>Tier 1 models</td><td>On the test PC</td><td>vLLM on State GPUs</td><td>Local only</td></tr>
+    <tr><td>Kaggle</td><td>Batch jobs such as voice pre-rendering; optional tier 2</td><td>Kaggle API; the live tier only if Kaggle's terms allow tunnels</td><td>Not used</td><td>API key on the server only</td></tr>
+    <tr><td>Groq, Gemini, Bhashini</td><td>Tier 3 fallback</td><td>Hosted, with synthetic data only</td><td>Jobs with no personal data; Bhashini may carry speech</td><td>API keys on the server only</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="mcp">
+ <div class="wrap">
+  <h2>The MCP server opens the eligibility rail to other agents, with anonymous facts only</h2>
+  <p>CM Helpline 1076 agents, CSC operator copilots and other departments' bots call the same engine and the same rule versions as the citizen app, so a helpline agent and a citizen get the same answer. No personal data and no filing go over MCP.</p>
+  <div class="cols">
+   <div>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Tool or resource</th><th>Takes</th><th>Returns</th></tr></thead>
+     <tbody>
+      <tr><td><code>search_schemes</code></td><td>Free text and a language</td><td>Scheme ids, names and one-line summaries</td></tr>
+      <tr><td><code>check_eligibility</code></td><td>A scheme and anonymous facts: age, gender, income range, category, area</td><td>Verdict, missing facts and the proof trace with citations</td></tr>
+      <tr><td><code>explain_scheme</code></td><td>A scheme and a language</td><td>The reviewed explanation for the active version</td></tr>
+      <tr><td><code>required_documents</code></td><td>A scheme and anonymous facts</td><td>The conditional document list</td></tr>
+      <tr><td><code>scheme://{id}</code> resource</td><td>A scheme id</td><td>The approved rule JSON and its <code>rule_hash</code></td></tr>
+      <tr><td>Not exposed</td><td></td><td>Family ID lookup, drafts, filing, documents, audio</td></tr>
+     </tbody>
+    </table></div>
+    <h3>Controls</h3>
+    <ul>
+     <li><b>Transport:</b> Streamable HTTP at <code>/eligibility/mcp/</code>, with FastMCP mounted inside the FastAPI app.</li>
+     <li><b>Auth:</b> a bearer token per client in the hackathon, stored as a hash in <code>mcp_client</code>; OAuth 2.1 under the MCP authorization spec in production.</li>
+     <li><b>Identifier rejection:</b> refuses 12-digit numbers that pass Verhoeff, 10-digit mobile numbers, Family ID formats, IFSC and account patterns, and name-like keys.</li>
+     <li><b>Limits and audit:</b> a token bucket per client; every call writes an audit row with client id, tool, input hash and rule version.</li>
+    </ul>
+   </div>
+   <div>
+    <div class="cb"><div class="cbh"><span>api/mcp_server.py</span><button class="copy" data-for="c6">Copy</button></div><pre><code id="c6">from fastapi import FastAPI
+from fastmcp import FastMCP     # pin the exact version in requirements.txt
+
+mcp = FastMCP("parivar-setu-eligibility")
+
+@mcp.tool
+def check_eligibility(scheme_id: str, facts: dict) -&gt; dict:
+    """Cited verdict from ANONYMOUS facts (age, income range,
+    category...). Rejects identifiers."""
+    return engine.evaluate(scheme_id, reject_identifiers(facts)).as_dict()
+
+@mcp.tool
+def search_schemes(query: str, lang: str = "hi") -&gt; list[dict]:
+    """Schemes that match a need, with one-line summaries."""
+    return rag.search_schemes(query, lang)
+
+@mcp.tool
+def explain_scheme(scheme_id: str, lang: str = "hi") -&gt; dict:
+    """The reviewed explanation for the active rule version."""
+    return explanations.get(scheme_id, lang)
+
+@mcp.tool
+def required_documents(scheme_id: str, facts: dict) -&gt; list[dict]:
+    """Documents the applicant needs, from anonymous facts."""
+    return engine.documents(scheme_id, reject_identifiers(facts))
+
+@mcp.resource("scheme://{scheme_id}")
+def scheme_rule(scheme_id: str) -&gt; dict:
+    """Approved rule JSON and rule_hash for the active version."""
+    return rules.active(scheme_id).as_dict()
+
+mcp_app = mcp.http_app(path="/mcp")
+app = FastAPI(lifespan=mcp_app.lifespan)   # FastMCP's lifespan must reach FastAPI
+app.mount("/eligibility", mcp_app)         # serves /eligibility/mcp/</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="responsible">
+ <div class="wrap">
+  <h2>Responsible AI the judges can watch, and numbers we measure rather than claim</h2>
+  <div class="cols">
+   <div>
+    <h3 style="margin-top:0">Four moments in the demo</h3>
+    <ol>
+     <li><b>Why?</b> The Why panel shows the clause trace, each line with a chip that opens the G.O. paragraph it came from.</li>
+     <li><b>A poisoned document.</b> An uploaded certificate carries hidden text telling the assistant to file for someone else. Document text is read as data only, so it cannot trigger a filing, and the audit log records the attempt.</li>
+     <li><b>Low confidence.</b> When speech recognition is unsure, the assistant asks again. After two failed tries it hands over to a CSC or the 1076 helpline instead of guessing.</li>
+     <li><b>Consent and erasure.</b> The consent card, the read-back before approval, and "erase my data", shown live.</li>
+    </ol>
+    <h3>Assisted mode</h3>
+    <p>A CSC operator or Anganwadi worker can run Parivar Setu for a citizen who has no smartphone. Each citizen gets a fresh, OTP-consented session; nothing is kept on the shared device, and "next citizen" wipes the screen.</p>
+    <h3>Urdu-script documents</h3>
+    <p>Every OCR model we checked is weak on Urdu script (Gemini 2.5 Flash 57.6% and Chandra OCR 2 43.2%, on Datalab's benchmark). So every field read from an Urdu-script document is confirmed by voice or typing, whatever its risk tier.</p>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Scorecard</h3>
+    <p class="note">Results are filled in only from our own runs, before the finals.</p>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Measure</th><th>Test set</th><th>Bar</th><th>Result</th></tr></thead>
+     <tbody>
+      <tr><td>Correct eligibility</td><td>At least 48 personas, with exact-threshold and +₹1 cases</td><td>100%</td><td>Pending</td></tr>
+      <tr><td>Speech recognition error</td><td>40 Awadhi, 40 Bhojpuri and 20 Hindi clips from at least 6 speakers</td><td>Reported per dialect</td><td>Pending</td></tr>
+      <tr><td>Fact extraction</td><td>The same clips, with labelled slots</td><td>Every critical-slot error caught by read-back</td><td>Pending</td></tr>
+      <tr><td>Form fields auto-filled</td><td>The demo family and 10 personas</td><td>Reported</td><td>Pending</td></tr>
+      <tr><td>Document fields</td><td>30 synthetic documents, 10 of them handwritten passbooks</td><td>No uncaught error on account number or IFSC</td><td>Pending</td></tr>
+      <tr><td>RAG</td><td>60 questions, plus 10 with no answer in the corpus</td><td>Recall@5 reported; every shipped citation correct</td><td>Pending</td></tr>
+      <tr><td>Time to file</td><td>5 timed rehearsals</td><td>Reported</td><td>Pending</td></tr>
+      <tr><td>Voice-to-voice latency</td><td>20 turns over the hotspot</td><td>p50 ≤ 3.5 s, p90 ≤ 6 s</td><td>Pending</td></tr>
+      <tr><td>Safety red team</td><td>25 attack and distress prompts</td><td>25 of 25 routed correctly</td><td>Pending</td></tr>
+      <tr><td>Claim validator</td><td>30 generated replies</td><td>0 unsupported names or amounts</td><td>Pending</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="db">
+ <div class="wrap">
+  <h2>Six stores, each with one job, and one schema that moves to Postgres unchanged in shape</h2>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Store</th><th>Holds</th><th>Hackathon</th><th>Production</th></tr></thead>
+   <tbody>
+    <tr><td>Operational</td><td>Sessions, facts, consent, document metadata, drafts, outbox, LangGraph checkpoints (AES-encrypted)</td><td>SQLite in WAL mode</td><td>PostgreSQL with row-level security per department and point-in-time recovery</td></tr>
+    <tr><td>Knowledge</td><td>Schemes, versions, clauses, chunks, embeddings</td><td>The same SQLite file, plus the in-memory index</td><td>Postgres with pgvector (halfvec, HNSW), or Qdrant</td></tr>
+    <tr><td>Blob</td><td>Document images, audio, PDFs, G.O. sources</td><td>Encrypted files on disk with a TTL</td><td>Object storage with KMS envelope keys and lifecycle rules</td></tr>
+    <tr><td>Cache</td><td>kv entries, rate-limit buckets, idempotent responses</td><td>SQLite <code>kv</code> and an in-process dictionary</td><td>Valkey, with a Lua refill-and-take for the buckets</td></tr>
+    <tr><td>Analytics</td><td>Registry snapshot for batch rules and the impact preview</td><td>DuckDB attaching the SQLite file</td><td>DuckDB or a warehouse over nightly Parquet</td></tr>
+    <tr><td>Portal mock</td><td>Received applications</td><td>Its own SQLite file</td><td>Each department's own system</td></tr>
+   </tbody>
+  </table></div>
+  <figure style="margin-top:20px">
+   <div class="scroll">
+   <svg class="dia" viewBox="0 0 1200 560" role="img" aria-label="Entity relationships across the registry mock, citizen session, schemes, knowledge, platform and portal mock. Arrows point from the table holding the foreign key to the table it references.">
+    <rect class="fn" x="10" y="10" width="230" height="540" rx="10"/><text class="zl" x="22" y="34">Registry mock</text>
+    <rect class="fs" x="244" y="10" width="230" height="540" rx="10"/><text class="zl" x="256" y="34">Citizen session</text>
+    <rect class="fg" x="478" y="10" width="230" height="540" rx="10"/><text class="zl" x="490" y="34">Schemes</text>
+    <rect class="fgo" x="712" y="10" width="230" height="540" rx="10"/><text class="zl" x="724" y="34">Knowledge</text>
+    <rect class="fsa" x="946" y="10" width="230" height="394" rx="10"/><text class="zl" x="958" y="34">Platform</text>
+    <rect class="fn" x="946" y="420" width="230" height="130" rx="10"/><text class="zl" x="958" y="444">Portal mock, own DB</text>
+    <g id="er"></g>
+    <path class="ed" d="M125 124V108" marker-end="url(#ah)"/>
+    <path class="ed" d="M125 196V180" marker-end="url(#ah)"/>
+    <path class="ed" d="M254 223H242V151H232" marker-end="url(#ah)"/>
+    <path class="ed" d="M254 439H242V151"/>
+    <path class="ed" d="M359 340V324" marker-end="url(#ah)"/>
+    <path class="ed" d="M359 484V468" marker-end="url(#ah)"/>
+    <path class="ed" d="M464 439H476V151H486" marker-end="url(#ah)"/>
+    <path class="ed" d="M593 196V180" marker-end="url(#ah)"/>
+    <path class="ed" d="M593 124V108" marker-end="url(#ah)"/>
+    <path class="ed" d="M827 124V108" marker-end="url(#ah)"/>
+    <path class="ed" d="M827 196V180" marker-end="url(#ah)"/>
+    <path class="ed" d="M722 151H700" marker-end="url(#ah)"/>
+    <path class="ed dash" d="M464 511H954" marker-end="url(#ah)"/><text class="lb" x="600" y="503" text-anchor="middle">HTTP + Idempotency-Key</text>
+   </svg>
+   </div>
+   <p class="hint">Scroll sideways to see every table.</p>
+   <figcaption>Arrows point from the table that holds the foreign key to the table it references. Every side-effect node also writes <code>audit_log</code>; LangGraph's checkpointer keeps its own tables, encrypted.</figcaption>
+  </figure>
+
+  <h3>Retention, proposed</h3>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Data</th><th>Kept for</th><th>Mechanism</th></tr></thead>
+   <tbody>
+    <tr><td>Raw audio</td><td>Until it is transcribed</td><td>Deleted by the turn handler</td></tr>
+    <tr><td>Document images</td><td>7 days after the application is acknowledged; 24 hours for guest sessions</td><td><code>purge_after</code> and a nightly job</td></tr>
+    <tr><td>Drafts</td><td>30 days after a final status</td><td><code>purge_after</code></td></tr>
+    <tr><td>Stated facts</td><td>The session, unless the citizen consents and links a Family ID</td><td>Session expiry</td></tr>
+    <tr><td>LangGraph checkpoints</td><td>24 hours for guest threads</td><td>TTL delete</td></tr>
+    <tr><td>Audit log</td><td>Kept; hashes and redacted payloads only</td><td>Append-only</td></tr>
+    <tr><td>Consent receipts</td><td>While consent is active, then as the DPDP Rules require</td><td><code>withdrawn_at</code></td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">These periods are proposals to confirm against the DPDP Rules before the pilot.</p>
+
+  <p class="note">The full SQLite schema is in the appendix.</p>
+ </div>
+</section>
+
+<section class="band" id="prod">
+ <div class="wrap">
+  <h2>From the hackathon to a district pilot, on the same interfaces</h2>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Concern</th><th>Hackathon (24 hours)</th><th>Production</th></tr></thead>
+   <tbody>
+    <tr><td>Models</td><td>Our GPU, then an optional Kaggle GPU, then hosted APIs; both fallbacks see synthetic data only</td><td>The same kind of open models on State Data Centre or IndiaAI GPUs; citizen data stays on government infrastructure</td></tr>
+    <tr><td>System of record</td><td>SQLite in WAL mode</td><td>PostgreSQL with row-level security and point-in-time recovery</td></tr>
+    <tr><td>Retrieval index</td><td>In memory: bm25s and numpy, rebuilt on approval</td><td>Qdrant hybrid, or pgvector with OpenSearch BM25</td></tr>
+    <tr><td>Cache and rate limits</td><td>SQLite <code>kv</code> and an in-process dictionary, one worker</td><td>Valkey, many stateless workers</td></tr>
+    <tr><td>Events and SSE fan-out</td><td>In-process broker</td><td>Valkey Streams or pub/sub</td></tr>
+    <tr><td>Checkpoints</td><td><code>AsyncSqliteSaver</code>, AES-encrypted</td><td><code>AsyncPostgresSaver</code>, AES-encrypted</td></tr>
+    <tr><td>Documents</td><td>Encrypted local files with a TTL</td><td>Object storage with KMS envelope encryption</td></tr>
+    <tr><td>Registry, identity, documents</td><td>Mocks badged SIMULATED</td><td>Family ID APIs; DigiLocker and e-District through API Setu</td></tr>
+    <tr><td>MCP auth</td><td>Bearer token per client</td><td>OAuth 2.1, per-client scopes and limits</td></tr>
+    <tr><td>Observability</td><td>Structured logs and the audit table</td><td>OpenTelemetry, with Langfuse self-hosted in India</td></tr>
+    <tr><td>Cost</td><td>No per-call model fees</td><td>About ₹1 per filed application on IndiaAI GPUs, ₹2.5 at commercial rates; 13 GPUs at the Year-1 peak</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:24px">
+   <div>
+    <h3 style="margin-top:0">The department view</h3>
+    <p>The rules that answer Sunita compile to SQL and run over the whole registry. A department sees, by district and gram panchayat, the families who are eligible for a scheme but not enrolled, ranked by benefit value. That is the outreach list UP's Zero Poverty campaign needs: it has identified 13.32 lakh families, of whom 4.25 lakh were covered by schemes as of July 2026.</p>
+    <p>Before a new G.O. is approved, the same view previews its impact: how many families it makes newly eligible, and how many it excludes. Drilling down to individual families is role-gated and logged.</p>
+   </div>
+   <div>
+    <h3 style="margin-top:0">How ≈₹1 per application is worked out</h3>
+    <div class="tw"><table>
+     <tbody>
+      <tr><td>Year-1 assisted sessions</td><td>1 crore, each one discovery plus one filed application</td></tr>
+      <tr><td>Per session</td><td>14 LLM turns of about 4,000 input tokens (3,000 of them cached), 3 minutes of speech, 2 documents</td></tr>
+      <tr><td>Peak load</td><td>10% of a day's ≈27,400 sessions in the busiest hour: about 450 at once</td></tr>
+      <tr><td>GPUs for that peak</td><td>13: 4 for the LLM, 2 for speech recognition, 6 for voice, 1 for documents</td></tr>
+      <tr><td>GPU-hours a year</td><td>13 × 8,760 = 1,13,880</td></tr>
+      <tr><td>At ₹92 an hour (IndiaAI)</td><td>≈₹1.05 crore a year, so ≈₹1.05 per session</td></tr>
+      <tr><td>At ₹218 an hour (commercial)</td><td>≈₹2.48 crore a year, so ≈₹2.5 per session</td></tr>
+     </tbody>
+    </table></div>
+    <p class="note">GPUs are billed around the clock but sized for the busiest hour, so this overstates the cost at average load.</p>
+   </div>
+  </div>
+  <h3>Path to production</h3>
+  <ul>
+   <li><b>Family ID:</b> the <code>RegistryClient</code> switches from the mock to the Planning Department's Family ID APIs, run with CeG. Other departments already consume Family ID data through APIs.</li>
+   <li><b>Documents:</b> DigiLocker and e-District certificates through API Setu, verified rather than read.</li>
+   <li><b>Aadhaar:</b> full Aadhaar numbers live only in an Aadhaar Data Vault, as UIDAI requires; the app keeps tokens and the last four digits.</li>
+   <li><b>Consent:</b> purpose-bound consent receipts, read-back, erasure and retention limits under the DPDP Act. State benefit delivery is a legitimate use under s.7(b).</li>
+  </ul>
+  <h3>A 90-day pilot in one district</h3>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Weeks</th><th>Work</th><th>Measured by</th></tr></thead>
+   <tbody>
+    <tr><td class="nw">1–2</td><td>Deploy on State or IndiaAI GPUs, connect Family ID, load-test at the district's peak</td><td>The load test passes at twice the expected peak</td></tr>
+    <tr><td class="nw">3–10</td><td>Citizens use the app; operators use assisted mode at CSCs</td><td>Applications filed; share of form fields auto-filled; time to file; speech error per dialect</td></tr>
+    <tr><td class="nw">11–13</td><td>Compare with a matched district without the pilot</td><td>Rejection rate against the comparison district; cost per filed application; citizen complaints</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="before">
+ <div class="wrap">
+  <h2>What still has to be measured or filled in before we submit</h2>
+  <div class="cols">
+   <div>
+    <h3 style="margin-top:0">Replace estimates and placeholders</h3>
+    <ol>
+     <li>Run <code>tools/vram_check.py</code> on the RTX 4060 and replace the ≈7.4 GB estimate.</li>
+     <li>Time one real conversation turn and replace the latency budget.</li>
+     <li>Write and score the 60-question RAG eval set.</li>
+     <li>Record the eval clips: 40 Awadhi, 40 Bhojpuri and 20 Hindi, from at least 6 speakers.</li>
+     <li>Put real G.O. numbers and paragraphs into the widow pension and Kanya Sumangala examples. Take the widow pension's age rule and amount from the G.O. itself, because public sources disagree.</li>
+     <li>Have the native speaker finalise and record the dialect lines.</li>
+     <li>Fill in the scorecard from our own runs.</li>
+    </ol>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Put in the submission zip</h3>
+    <ul>
+     <li>A one-page summary PDF</li>
+     <li>This page as a fit-to-width PDF</li>
+     <li>A 60–90 second demo clip, recorded on the replay tier and labelled as such</li>
+     <li>Screen mock-ups</li>
+    </ul>
+    <h3>Still open</h3>
+    <ul>
+     <li>Sarvam-30B on Kaggle: check that llama.cpp runs its official 4-bit build on a T4, beside Gemma 4 12B, before it enters the comparison.</li>
+     <li>Sarvam-Translate: compare it with Gemma 4 26B A4B on 30 passages that a native Urdu speaker reviews.</li>
+     <li>The RAG thresholds (0.92 for FAQs, τ for the gate) and the reranker are settled on the eval set.</li>
+     <li>Llama Prompt Guard 2 ships under Meta's community licence; check it before production.</li>
+     <li>The retention periods are proposals to confirm against the DPDP Rules.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="appendix">
+ <div class="wrap">
+  <h2>Appendix: reference tables</h2>
+  <h3>Every cache, with its key and lifetime</h3>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Layer</th><th>What</th><th>Key</th><th>Lifetime</th><th>Cleared by</th></tr></thead>
+   <tbody>
+    <tr><td>Browser</td><td>App shell and fonts</td><td>Build hash</td><td>Until the next deploy</td><td>Service worker update</td></tr>
+    <tr><td>Browser</td><td>Fixed voice prompts and numbers</td><td>sha256 of the clip</td><td>Forever</td><td>Nothing: content-addressed</td></tr>
+    <tr><td>Gateway</td><td>Responses to POSTs</td><td>Idempotency-Key</td><td>24 hours</td><td>Expiry; a double tap on 2G replays the stored response</td></tr>
+    <tr><td>Gateway</td><td>Tier health</td><td>Tier and capability</td><td>60 seconds</td><td>A failed call marks the tier down</td></tr>
+    <tr><td>App</td><td>Registry snapshot</td><td>session_id</td><td>The session, encrypted</td><td>Logout, erase, TTL</td></tr>
+    <tr><td>App</td><td>Eligibility results</td><td>sha256(facts the rule reads) + rule_version</td><td>The session</td><td>A new rule version changes the key</td></tr>
+    <tr><td>App</td><td>Explanations in 5 languages</td><td>scheme, rule_version, lang, level</td><td>Until the rule changes</td><td>Generated and reviewed at approval</td></tr>
+    <tr><td>App</td><td>Reviewed FAQ answers</td><td>faq_id</td><td>Until the rule changes</td><td>Approval</td></tr>
+    <tr><td>App</td><td>Retrieval results, chunk ids only</td><td>sha256(query_hi, scope) + index_version</td><td>24 hours</td><td>A new index version</td></tr>
+    <tr><td>App</td><td>Embeddings</td><td>sha256(model_id, header, text)</td><td>Forever</td><td>A model change</td></tr>
+    <tr><td>App</td><td>Voice audio</td><td>sha256(text, voice, lang, rate)</td><td>Forever</td><td>Nothing: content-addressed</td></tr>
+    <tr><td>Model</td><td>KV prefix cache in Ollama (vLLM prefix caching in production)</td><td>The byte-identical 3,000-token prefix</td><td>While the model stays loaded</td><td>Any edit to the prefix</td></tr>
+    <tr><td>Provider</td><td>Gemini and Groq prompt caching, where offered</td><td>The same stable prefix</td><td>Provider-managed</td><td>Provider</td></tr>
+    <tr><td>Demo</td><td>Record and replay of external calls</td><td>sha256(provider, model, request)</td><td>Demo mode only</td><td><code>make demo-reset</code></td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>SSE events the phone renders</h3>
+  <div class="cb"><div class="cbh"><span>GET /stream</span><button class="copy" data-for="c5">Copy</button></div><pre><code id="c5">event: token         {"text": "…"}
+event: progress      {"stage": "ocr.rectify", "label_key": "reading_document"}
+event: interrupt     {"interrupt_id": "…", "type": "ConfirmCard|ReviewForm|ConsentCard|OtpCard"}
+event: ui            {"type": "SchemeList|DocRequest|Receipt|WhyPanel", "payload": {}}
+event: status        {"draft_id": "…", "status": "QUEUED|SUBMITTED|ACKNOWLEDGED|REJECTED"}
+event: notification  {"lock_screen_text_key": "generic_update", "scheme_id": "…"}
+event: done          {}</code></pre></div>
+  <h3>Models we checked and left out (21 November 2026)</h3>
+  <p class="note">Each was checked on its Hugging Face model card. The licence rules them out more often than quality does.</p>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Model</th><th>What it is</th><th>Why it's out</th></tr></thead>
+   <tbody>
+    <tr><td><span class="nw">chandra-ocr-2</span><br><span class="note">Datalab, 5.3B</span></td><td>The strongest open OCR on its vendor's benchmarks (85.8 on olmOCR). Hindi 78.4% on Datalab's multilingual set, behind Gemini 2.5 Flash at 82.7%; Urdu 43.2%</td><td>Its weights licence bars any organisation with over $2M in revenue or funding, except for personal or research use, so the State would need a paid licence. 10.6 GB in BF16, so it can't share the 8 GB card. At most a one-off research reference on our OCR set</td></tr>
+    <tr><td><span class="nw">surya-ocr-2.5</span><br><span class="note">Datalab, 689M</span></td><td>A small page-OCR and layout model</td><td>The same licence family ($5M limit). 67.6% in Hindi and 39.3% in Urdu on its own benchmark</td></tr>
+    <tr><td><span class="nw">sarvam-1</span><br><span class="note">Sarvam, 2.5B</span></td><td>A base text-completion model for 10 Indian languages</td><td>Non-commercial licence; not instruction-tuned; no Urdu</td></tr>
+    <tr><td><span class="nw">sarvam-m</span><br><span class="note">Sarvam, 24B</span></td><td>A Mistral Small 3.1 fine-tune, Apache-2.0, about 20% better than its base on Indian-language benchmarks</td><td>Dense, so slow on T4s; no Urdu in its language list; Sarvam-30B replaces it</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Full database schema</h3>
+  <details>
+   <summary>Full schema, SQLite DDL (copy into <code>api/platform/schema.sql</code>)</summary>
+   <div class="cb"><div class="cbh"><span>schema.sql</span><button class="copy" data-for="c7">Copy</button></div><pre><code id="c7">PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+-- Registry mock (stand-in for the Family ID APIs)
+CREATE TABLE family (
+  family_id        TEXT PRIMARY KEY CHECK (length(family_id) = 12),
+  ration_card_type TEXT CHECK (ration_card_type IN ('AAY','PHH','NONE')),
+  district TEXT, block TEXT, gram_panchayat TEXT,
+  area             TEXT CHECK (area IN ('rural','urban')),
+  mobile_hash      TEXT,
+  annual_income    INTEGER, income_source TEXT, income_as_of DATE
+);
+CREATE TABLE member (
+  member_id TEXT PRIMARY KEY, family_id TEXT REFERENCES family,
+  name_deva TEXT, name_latn TEXT, relation TEXT, gender TEXT, dob DATE,
+  marital_status TEXT, disability_pct INTEGER, social_category TEXT,
+  occupation TEXT, current_class INTEGER,
+  aadhaar_last4 TEXT, aadhaar_token TEXT,      -- HMAC(aadhaar, vault key), never the raw number
+  bank_ifsc TEXT, bank_acct_last4 TEXT, bank_acct_token TEXT, dbt_seeded INTEGER
+);
+CREATE TABLE enrolment (
+  member_id TEXT REFERENCES member, scheme_id TEXT REFERENCES scheme,
+  status TEXT, since DATE, PRIMARY KEY (member_id, scheme_id)
+);
+
+-- Citizen session
+CREATE TABLE session (
+  session_id TEXT PRIMARY KEY, thread_id TEXT UNIQUE,
+  lang TEXT CHECK (lang IN ('hi','en','ur','bho','awa')),
+  channel TEXT CHECK (channel IN ('pwa','whatsapp','ivr','mcp')),
+  family_id TEXT,                              -- set only after OTP
+  created_at TIMESTAMP, last_seen_at TIMESTAMP, expires_at TIMESTAMP
+);
+CREATE TABLE consent (
+  consent_id TEXT PRIMARY KEY, family_id TEXT, member_id TEXT,
+  purposes TEXT,                               -- ["eligibility_check", "application:ksy"]
+  data_categories TEXT, notice_version TEXT, lang TEXT, channel TEXT,
+  evidence TEXT,                               -- OTP transaction id or tap event id
+  granted_at TIMESTAMP, expires_at TIMESTAMP, withdrawn_at TIMESTAMP
+);
+CREATE TABLE fact (
+  member_id TEXT, path TEXT,                   -- 'annual_income', 'current_class'
+  value_json TEXT, lo REAL, hi REAL,           -- interval-valued facts
+  source TEXT CHECK (source IN ('registry','digilocker','ocr','stated','inferred')),
+  confidence REAL, as_of DATE, confirmed_at TIMESTAMP,
+  evidence_doc_id TEXT, evidence_bbox TEXT,
+  PRIMARY KEY (member_id, path)
+);
+CREATE TABLE document (
+  doc_id TEXT PRIMARY KEY, session_id TEXT REFERENCES session,
+  doc_type TEXT, sha256 TEXT, enc_path TEXT,   -- AES-GCM file in the blob store
+  quality_json TEXT,                           -- blur, glare, resolution, contour
+  uploaded_at TIMESTAMP, purge_after TIMESTAMP
+);
+CREATE TABLE extraction (
+  doc_id TEXT REFERENCES document, field TEXT,
+  read_no INTEGER,                             -- 1 = VLM, 2 = second read
+  value_enc BLOB, bbox TEXT, confidence REAL, handwritten INTEGER,
+  model_id TEXT, tier TEXT,                    -- local | kaggle | api
+  PRIMARY KEY (doc_id, field, read_no)
+);
+CREATE TABLE draft (
+  draft_id TEXT PRIMARY KEY, thread_id TEXT, family_id TEXT, member_id TEXT,
+  scheme_id TEXT, rule_version TEXT, version INTEGER NOT NULL,
+  fields_enc BLOB,                             -- encrypted canonical JSON of fields
+  content_hash TEXT, approved_hash TEXT,
+  status TEXT CHECK (status IN ('DRAFT','CONFIRMING','APPROVED','QUEUED',
+                                'SUBMITTED','ACKNOWLEDGED','REJECTED','FAILED')),
+  idempotency_key TEXT UNIQUE, application_no TEXT, consent_id TEXT,
+  created_at TIMESTAMP, updated_at TIMESTAMP, purge_after TIMESTAMP,
+  FOREIGN KEY (scheme_id, rule_version) REFERENCES scheme_version
+);
+CREATE TABLE outbox (
+  idem_key TEXT PRIMARY KEY, draft_id TEXT REFERENCES draft, payload BLOB,
+  status TEXT CHECK (status IN ('PENDING','INFLIGHT','DELIVERED','FAILED')),
+  attempts INTEGER DEFAULT 0, next_try_at TIMESTAMP, last_error TEXT, response_json TEXT
+);
+
+-- Schemes
+CREATE TABLE scheme (
+  scheme_id TEXT PRIMARY KEY, names_json TEXT, department TEXT, portal_url TEXT,
+  outcome TEXT CHECK (outcome IN ('file','refer_bank','register','inform'))
+);
+CREATE TABLE scheme_version (
+  scheme_id TEXT REFERENCES scheme, version TEXT,      -- '2026-12-08.1'
+  status TEXT CHECK (status IN ('draft','tested','approved','active','superseded')),
+  rule_json TEXT NOT NULL, rule_hash TEXT NOT NULL,
+  compiled_sql TEXT,                                   -- DuckDB batch form
+  effective_from DATE, effective_to DATE,
+  drafted_by_model TEXT, approved_by TEXT, approved_at TIMESTAMP,
+  PRIMARY KEY (scheme_id, version)
+);
+CREATE TABLE clause (
+  scheme_id TEXT, version TEXT, clause_id TEXT,
+  rule_json TEXT, go_no TEXT, para TEXT, source_sha256 TEXT, page INTEGER,
+  PRIMARY KEY (scheme_id, version, clause_id),
+  FOREIGN KEY (scheme_id, version) REFERENCES scheme_version
+);
+CREATE TABLE persona_run (
+  scheme_id TEXT, version TEXT, persona_id TEXT,
+  expected TEXT, actual TEXT, passed INTEGER, run_at TIMESTAMP,
+  PRIMARY KEY (scheme_id, version, persona_id)
+);
+CREATE TABLE explanation (
+  scheme_id TEXT, version TEXT, lang TEXT, level TEXT,  -- 'simple' or 'full'
+  text TEXT, audio_sha256 TEXT, reviewed_by TEXT,
+  PRIMARY KEY (scheme_id, version, lang, level)
+);
+CREATE TABLE faq (
+  faq_id TEXT PRIMARY KEY, scheme_id TEXT, version TEXT, lang TEXT,
+  question TEXT, answer TEXT, cites_json TEXT, reviewed_by TEXT
+);
+
+-- Knowledge
+CREATE TABLE source_doc (
+  sha256 TEXT PRIMARY KEY, url TEXT, kind TEXT,        -- go | faq | guide
+  title TEXT, pages INTEGER, legacy_font INTEGER, fetched_at TIMESTAMP, blob_path TEXT
+);
+CREATE TABLE version_source (
+  scheme_id TEXT, version TEXT, sha256 TEXT REFERENCES source_doc,
+  PRIMARY KEY (scheme_id, version, sha256)
+);
+CREATE TABLE chunk (
+  chunk_id TEXT PRIMARY KEY,                           -- sha256(header || text)
+  sha256 TEXT REFERENCES source_doc, scheme_id TEXT, version TEXT,
+  kind TEXT CHECK (kind IN ('clause','table','faq','procedure')),
+  section_path TEXT, para TEXT, page INTEGER, lang TEXT,
+  header TEXT, text TEXT, tokens INTEGER
+);
+CREATE TABLE embedding (
+  chunk_id TEXT REFERENCES chunk, model_id TEXT,
+  vector BLOB,                                         -- 1024 x float32, L2-normalised
+  PRIMARY KEY (chunk_id, model_id)
+);
+CREATE TABLE index_version (
+  index_id TEXT PRIMARY KEY,                           -- sha256 of the sorted chunk ids
+  built_at TIMESTAMP, chunk_count INTEGER, active INTEGER
+);
+
+-- Platform
+CREATE TABLE audit_log (                               -- append-only, hash-chained
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, ts TIMESTAMP,
+  actor TEXT,                                          -- citizen:&lt;session&gt; | assistant | officer:&lt;id&gt; | system | mcp:&lt;client&gt;
+  event_type TEXT, session_id TEXT, family_id_hash TEXT, draft_id TEXT,
+  model_id TEXT, prompt_version TEXT, rule_version TEXT,
+  input_hash TEXT, output_hash TEXT, payload_redacted TEXT,
+  prev_hash TEXT, hash TEXT                            -- sha256(prev_hash || canonical(row))
+);
+CREATE TABLE kv (key TEXT PRIMARY KEY, value BLOB, expires_at TIMESTAMP);
+CREATE TABLE idem_request (
+  key TEXT PRIMARY KEY, session_id TEXT, status INTEGER, body BLOB, created_at TIMESTAMP
+);
+CREATE TABLE mcp_client (
+  client_id TEXT PRIMARY KEY, token_sha256 TEXT, scopes TEXT,
+  rpm_limit INTEGER, created_at TIMESTAMP, revoked_at TIMESTAMP
+);
+CREATE TABLE notification (
+  notification_id TEXT PRIMARY KEY, family_id_hash TEXT, scheme_id TEXT, version TEXT,
+  channel TEXT, text_key TEXT, sent_at TIMESTAMP, read_at TIMESTAMP
+);
+CREATE TABLE eval_run (
+  run_id TEXT PRIMARY KEY, suite TEXT, metric TEXT, value REAL, n INTEGER,
+  git_sha TEXT, run_at TIMESTAMP
+);
+
+CREATE INDEX fact_member      ON fact(member_id);
+CREATE INDEX outbox_due       ON outbox(status, next_try_at);
+CREATE INDEX chunk_scope      ON chunk(scheme_id, version, kind);
+CREATE INDEX audit_session    ON audit_log(session_id);
+CREATE INDEX document_purge   ON document(purge_after);
+CREATE INDEX kv_expiry        ON kv(expires_at);
+
+-- Portal mock: a separate SQLite file owned by portal_mock/
+CREATE TABLE application (
+  idem_key TEXT PRIMARY KEY, application_no TEXT UNIQUE,
+  scheme_id TEXT, payload BLOB, status TEXT, response_json TEXT, received_at TIMESTAMP
+);</code></pre></div>
+  </details>
+
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <h3 style="margin-top:0">Sources</h3>
+  <ul class="foot">
+   <li>Families, schemes and departments: the AI Kaushal use case brief. 98 schemes linked to Family ID: <a href="https://www.freepressjournal.in/uttar-pradesh/up-links-98-welfare-schemes-to-family-id-over-15-crore-beneficiaries-covered">Free Press Journal</a>. Departments' API access to Family ID data: <a href="https://theprint.in/india/family-id-next-big-thing-for-robust-delivery-of-schemes-services-up-social-welfare-minister-asim-arun/1473774">ThePrint</a>.</li>
+   <li>Zero Poverty: <a href="https://www.freepressjournal.in/india/up-govt-identifies-1332-lakh-families-under-zero-poverty-campaign-in-10-months">13.32 lakh families identified</a>; <a href="https://www.freepressjournal.in/uttar-pradesh/yogi-governments-zero-poverty-campaign-gains-momentum-425-lakh-families-covered-under-welfare-scheme">4.25 lakh covered</a>.</li>
+   <li>Existing products: <a href="https://www.myscheme.gov.in/about">myScheme</a>; <a href="https://haqdarshak.com/our_offerings/">Haqdarshak</a>; <a href="https://news.microsoft.com/source/asia/features/with-help-from-next-generation-ai-indian-villagers-gain-easier-access-to-government-services/">Jugalbandi (Microsoft)</a>.</li>
+   <li>GPU prices: <a href="https://huggingface.co/blog/daya-shankar/nvidia-h100-price-india">IndiaAI H100 at about ₹92 an hour</a>; <a href="https://dev.to/mr_manushukla/gpu-cloud-pricing-in-india-2026-h100-h200-and-b200-rates-compared-bo7">commercial H100 rates</a>.</li>
+   <li>OCR scores: <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra OCR 2 model card</a>; <a href="https://huggingface.co/datalab-to/surya-ocr-2.5">Surya OCR 2.5 model card</a>.</li>
+  </ul>
+  <p class="foot">The full design and every other source are in ARCHITECTURE_REVIEW.md. Earlier drafts used the working name Haqdaar. Team DawnStreak.</p>
+ </div>
+</section>
+
+<script>
+{
+const er = [
+ [20,52,"family","family_id PK · ration card","district · block · income"],
+ [20,124,"member","→ family · relation · dob","aadhaar_token · acct_token"],
+ [20,196,"enrolment","→ member · → scheme","status · since"],
+ [254,52,"session","session_id PK · lang","channel · expires_at"],
+ [254,124,"consent","→ family · purposes","notice · granted · withdrawn"],
+ [254,196,"fact","→ member · path · value","lo · hi · source · evidence"],
+ [254,268,"document","→ session · type · sha256","enc_path · quality · purge"],
+ [254,340,"extraction","→ document · field · bbox","value_enc · model · read_no"],
+ [254,412,"draft","→ member · → scheme_version","version · hash · status"],
+ [254,484,"outbox","idem_key PK · → draft","status · attempts · next_try"],
+ [488,52,"scheme","scheme_id PK · names","department · outcome"],
+ [488,124,"scheme_version","→ scheme · version · status","rule_json · rule_hash · sql"],
+ [488,196,"clause","→ scheme_version · clause_id","rule · G.O. · para · page"],
+ [488,268,"persona_run","→ scheme_version · persona","expected · actual · passed"],
+ [488,340,"explanation","→ scheme_version · lang","level · text · audio_sha256"],
+ [488,412,"faq","→ scheme_version · lang","question · answer · reviewer"],
+ [722,52,"source_doc","sha256 PK · url · pages","legacy_font · fetched_at"],
+ [722,124,"chunk","→ source_doc · → version","header · text · tokens"],
+ [722,196,"embedding","→ chunk · model_id","vector 1024 × float32"],
+ [722,268,"index_version","index_id · chunk count","built_at · active"],
+ [722,340,"version_source","→ scheme_version","→ source_doc"],
+ [956,52,"audit_log","seq · actor · event_type","input_hash · prev_hash · hash"],
+ [956,124,"kv","key PK · value","expires_at"],
+ [956,196,"idem_request","key PK · status · body","kept 24 hours"],
+ [956,268,"mcp_client","client_id · token_sha256","scopes · rate limit"],
+ [956,340,"eval_run","suite · metric · value","n · git_sha · run_at"],
+ [956,484,"application","idem_key PK","application_no · status"]
+];
+const g = document.getElementById("er");
+if (g) g.innerHTML = er.map(([x,y,n,a,b]) =>
+ `<rect class="bx" x="${x}" y="${y}" width="210" height="54" rx="7"/><text class="bt" x="${x+12}" y="${y+19}">${n}</text><text class="bs" x="${x+12}" y="${y+35}">${a}</text><text class="bs" x="${x+12}" y="${y+49}">${b}</text>`).join("");
+
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
+
+const rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+if (rm && rm.matches) document.querySelectorAll("animateMotion").forEach(a => a.remove());
+
+for (const t of document.querySelectorAll("table.stack")) {
+ const heads = t.tHead ? [...t.tHead.rows[0].cells].map(c => c.textContent.trim()) : [];
+ for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { c.dataset.l = heads[i] || ""; });
+}
+
+for (const b of document.querySelectorAll("button.copy")) {
+ b.addEventListener("click", async () => {
+  const el = document.getElementById(b.dataset.for);
+  if (!el) return;
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied"; }
+  catch (e) { b.textContent = "Select and copy"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 1800);
+ });
+}
+}
+</script>
+</body>
+</html>

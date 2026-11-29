@@ -1,0 +1,59 @@
+# Parivar Setu: model gateway configuration (design spec)
+# One interface, four drivers. Swapping a model is a config line.
+# See docs/AI_MODELS.md.
+
+order: [local, kaggle, api, replay]
+
+health:
+  timeout_ms: 800        # a slower tier is skipped for this call
+  retry_after_s: 60      # a failed tier is tried again after this long
+
+budgets:
+  understand_max_output_tokens: 60    # short keys, changed facts only
+  rag_max_context_tokens: 1800
+  rag_max_answer_words: 120
+
+capabilities:
+  llm:
+    local:  { provider: ollama, model: "gemma4:e4b-it-qat", num_ctx: 8192 }
+    kaggle: { provider: ollama, model: "gemma4:26b-a4b-it-qat", num_ctx: 16384 }
+    api:
+      - { provider: groq, model: llama-3.3-70b-versatile }
+      - { provider: groq, model: openai/gpt-oss-120b }
+      - { provider: gemini, model: gemini-flash-lite }
+
+  vision:
+    local:  { provider: ollama, model: "gemma4:e4b-it-qat" }
+    kaggle: { provider: ollama, model: "gemma4:26b-a4b-it-qat" }
+    api:
+      - { provider: gemini, model: gemini-flash-lite }
+
+  ocr_second_read:
+    local:  { provider: transformers, model: "microsoft/trocr-base-handwritten", device: cpu }
+
+  asr:
+    local:  { provider: onnx, model: "ai4bharat/indic-conformer-600m", device: cpu }
+    kaggle: { provider: onnx, model: "ai4bharat/indic-conformer-600m", device: cuda }
+    api:
+      - { provider: bhashini, task: asr }
+      - { provider: groq, model: whisper-large-v3-turbo }
+
+  tts:
+    local:  { provider: clips, dir: "assets/voice" }          # pre-rendered, content-addressed
+    kaggle: { provider: parler, model: "ai4bharat/indic-parler-tts" }
+    api:
+      - { provider: bhashini, task: tts }
+
+  embeddings:
+    # One model everywhere: query and passage vectors must match. No fallback tier.
+    local:  { provider: sentence-transformers, model: "intfloat/multilingual-e5-large-instruct", device: cpu, dim: 1024 }
+
+  rerank:
+    local:  { provider: sentence-transformers, model: "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", device: cpu, enabled: false }
+
+  guard:
+    local:  { provider: transformers, model: "meta-llama/Llama-Prompt-Guard-2-86M", device: cpu, enabled: false }
+
+replay:
+  dir: "demo/replay"
+  key: "sha256(provider, model, request)"

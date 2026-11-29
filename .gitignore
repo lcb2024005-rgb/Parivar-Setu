@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Node / PWA
+node_modules/
+dist/
+.cache/
+
+# Data and secrets (never commit real citizen data)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+blobs/
+secrets/
+*.pem
+*.key
+
+# Models and caches
+models/
+*.gguf
+*.onnx
+demo/replay/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

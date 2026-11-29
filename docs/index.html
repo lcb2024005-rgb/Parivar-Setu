@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parivar Setu — Vernacular Citizen Services Assistant</title>
+<meta name="description" content="Parivar Setu finds, explains and files Uttar Pradesh welfare schemes for the whole family, by voice, in the citizen's own dialect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">से</span> Parivar Setu <span class="deva">परिवार सेतु</span></a>
+    <ul>
+      <li><a class="active" href="index.html">Overview</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="design-review.html">Design review</a></li>
+      <li><a href="https://github.com/lcb2024005-rgb/Parivar-Setu">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> AI Kaushal Hackathon 2026 · Use Case 2</span>
+      <h1>Parivar Setu <span class="deva">परिवार सेतु · the family bridge</span></h1>
+      <p class="lead">Finds, explains and <strong>files</strong> Uttar Pradesh welfare schemes for the whole family — by voice, in the citizen's own dialect. From <em>"is there anything for me?"</em> to a filed application with a signed receipt, in one conversation.</p>
+      <div class="cta">
+        <a class="btn primary" href="architecture.html">Explore the architecture →</a>
+        <a class="btn" href="design-review.html">Full design review</a>
+        <a class="btn" href="assets/Parivar_Setu_Pitch.pdf">Pitch deck (PDF)</a>
+      </div>
+      <p class="small muted" style="margin-top:22px">Team DawnStreak · Design complete, build scheduled for the 24-hour hackathon window.</p>
+    </div>
+
+    <div class="phone" aria-label="Demo conversation mock-up">
+      <div class="screen">
+        <div class="bar"><span>11:42</span><span>▮▮▮ 5G</span></div>
+        <div class="title">Parivar Setu</div>
+        <div class="lang">अवधी</div>
+        <div class="bubble me">हमार मनई दुई साल पहिले गुजर गए। दुई बिटिया हैं। हमरे खातिर कौनो योजना है का?</div>
+        <div class="bubble bot">सुनीता जी, आपके परिवार खातिर 3 योजना मिली हैं:</div>
+        <div class="pill"><b>निराश्रित महिला पेंशन</b><span class="tag ok">पात्र</span></div>
+        <div class="pill"><b>कन्या सुमंगला: पूजा, नेहा</b><span class="tag ok">पात्र</span></div>
+        <div class="pill"><b>वृद्धावस्था पेंशन: रामकली</b><span class="tag skip">मिल रही है</span></div>
+        <div class="receipt">✓ आवेदन जमा हो गया<br><code>NMP/BBK/2026/004521</code></div>
+        <div class="mic">🎙 बोलने के लिए दबाएँ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow">01 · समस्या · The problem</span>
+    <h2>UP already holds the family data. Many eligible families still aren't enrolled.</h2>
+    <div class="grid g4" style="margin-top:28px">
+      <div class="card stat"><div class="num">~4 crore</div><div class="lbl">families linked through Family ID</div></div>
+      <div class="card stat"><div class="num">98</div><div class="lbl">schemes across 32 departments linked to Family ID</div></div>
+      <div class="card stat"><div class="num">13.32 lakh</div><div class="lbl">ultra-poor families identified under Zero Poverty (Aug 2025)</div></div>
+      <div class="card stat accent"><div class="num">4.25 lakh</div><div class="lbl">of those covered by schemes (Jul 2026)</div></div>
+    </div>
+    <div class="coverage">
+      <p class="small muted">Coverage of the 13.32 lakh identified families, July 2026</p>
+      <div class="track"><div class="covered">4.25 lakh covered (32%)</div><div class="missing">9.07 lakh not yet covered (68%)</div></div>
+    </div>
+    <p class="lead" style="margin-top:28px">The gap is the <strong>last mile: from eligible to filed</strong>. Discovery tools list schemes, but none know the family, explain it in Awadhi or Bhojpuri, read handwritten papers, and file the form.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <span class="eyebrow">02 · समाधान · The solution</span>
+    <h2>Sunita's application, in one conversation</h2>
+    <p class="lead">A synthetic family from Barabanki: Sunita (36, widowed), her mother-in-law Ramkali (67), and daughters Pooja (12) and Neha (15).</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="steps">
+        <div class="step"><p><strong>She asks in Awadhi, by voice.</strong> Key details are read back before anything is checked.</p></div>
+        <div class="step"><p><strong>The whole family is checked</strong> — 4 members against every scheme we encode, straight from Family ID, no questionnaire.</p></div>
+        <div class="step"><p><strong>No duplicates.</strong> Her mother-in-law already gets a pension, so it isn't suggested again.</p></div>
+        <div class="step"><p><strong>Autofill from a photo.</strong> Bank details read from her passbook are confirmed by typing the last 4 digits.</p></div>
+        <div class="step"><p><strong>Filed with the department.</strong> She gets an application number and a signed QR receipt.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Scheme</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Sunita, 36</td><td>Widow pension</td><td><span class="tag ok">eligible</span> ₹1,000 / month</td></tr>
+            <tr><td>Pooja, 12</td><td>Kanya Sumangala</td><td><span class="tag ok">eligible</span> ₹3,000 stage</td></tr>
+            <tr><td>Neha, 15</td><td>Kanya Sumangala</td><td><span class="tag ok">eligible</span> ₹5,000 stage</td></tr>
+            <tr><td>Ramkali, 67</td><td>Old-age pension</td><td><span class="tag skip">already receiving</span> skipped</td></tr>
+            <tr><td colspan="3"><strong>3 benefits</strong>, forms pre-filled <strong>23 of 27 fields</strong>, cost to her <strong>₹0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow">Key ideas</span>
+    <h2>AI does the hard parts; code makes them safe</h2>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><span class="ico">🗣️</span><h3>Voice-first, five languages</h3><p>Hindi, Awadhi, Bhojpuri, Urdu and English with IndicConformer ASR and Indic Parler-TTS; dialect glossary and number normalisation.</p></div>
+      <div class="card"><span class="ico">👨‍👩‍👧‍👦</span><h3>Parivar Scan</h3><p>Every family member checked against every scheme from one Family ID, then the single question that settles the most checks.</p></div>
+      <div class="card"><span class="ico">⚖️</span><h3>Code decides, never the model</h3><p>Officer-approved JSONLogic rules, each citing its G.O. paragraph. Tri-state and interval-aware: "about ₹1.5 lakh" is enough.</p></div>
+      <div class="card"><span class="ico">📚</span><h3>Cited hybrid RAG</h3><p>BM25 + multilingual-e5, fused with RRF, gated by confidence. Every sentence cites a clause — or it says "not sure".</p></div>
+      <div class="card"><span class="ico">📄</span><h3>Document AI</h3><p>Phone photos of handwritten passbooks: quality gate, two independent reads that must agree, IFSC and Verhoeff validators.</p></div>
+      <div class="card"><span class="ico">📮</span><h3>Exactly-once filing</h3><p>Transactional outbox and idempotency keys; even if the portal is down, one application, one number, one Ed25519-signed QR receipt.</p></div>
+      <div class="card"><span class="ico">🏛️</span><h3>Department view</h3><p>The same rules compiled to SQL over the whole registry: who is eligible but not enrolled, and what a draft G.O. would change.</p></div>
+      <div class="card"><span class="ico">🔌</span><h3>MCP server</h3><p>CM Helpline 1076 and CSC copilots call the same engine with anonymous facts — same answer as the citizen gets.</p></div>
+      <div class="card"><span class="ico">🔒</span><h3>Privacy by design</h3><p>OTP consent, masked IDs, PII-free prompts, hash-chained audit log, one-tap erase, DPDP-aligned retention.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <span class="eyebrow">Tech stack</span>
+    <h2>Open models on one 8 GB GPU, with fallbacks behind it</h2>
+    <div class="table-wrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+        <tbody>
+          <tr><td>Backend</td><td>Python · FastAPI · LangGraph · FastMCP · SSE</td></tr>
+          <tr><td>Language model</td><td>Gemma 4 E4B (4-bit QAT, Ollama) → Gemma 4 26B / Sarvam-30B on Kaggle → Groq / Gemini → replay</td></tr>
+          <tr><td>Speech</td><td>IndicConformer 600M (AI4Bharat) · Indic Parler-TTS · Bhashini</td></tr>
+          <tr><td>Documents</td><td>Gemma 4 vision · TrOCR second read · IFSC / Verhoeff / PIN validators</td></tr>
+          <tr><td>Retrieval</td><td>bm25s · multilingual-e5-large-instruct · RRF · mMiniLMv2 reranker</td></tr>
+          <tr><td>Rules & analytics</td><td>JSONLogic (tri-state, intervals) · compiled SQL on DuckDB</td></tr>
+          <tr><td>Storage</td><td>SQLite (WAL) → PostgreSQL + pgvector · encrypted blobs · Valkey</td></tr>
+          <tr><td>Hardware</td><td>RTX 4060 8 GB (≈ 7.4 GB used) · State / IndiaAI GPUs in production</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <span class="eyebrow">At a glance</span>
+    <h2>The numbers we design to</h2>
+    <div class="grid g4" style="margin-top:28px">
+      <div class="card stat"><div class="num">5</div><div class="lbl">languages by voice</div></div>
+      <div class="card stat"><div class="num">≤ 3.5 s</div><div class="lbl">median voice-to-voice reply (target)</div></div>
+      <div class="card stat accent"><div class="num">≈ ₹1</div><div class="lbl">GPU cost per filed application on IndiaAI GPUs</div></div>
+      <div class="card stat"><div class="num">0</div><div class="lbl">eligibility verdicts written by an LLM</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <span class="eyebrow">Documentation</span>
+    <h2>Read the design</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <a class="card" href="architecture.html"><h3>Architecture →</h3><p>Five layers, the LangGraph flow, nine stations of a voice turn.</p></a>
+      <a class="card" href="roadmap.html"><h3>Roadmap →</h3><p>24-hour build plan, scope, and the path to a district pilot.</p></a>
+      <a class="card" href="design-review.html"><h3>Design review →</h3><p>The complete long-form architecture review, with every table.</p></a>
+      <a class="card" href="https://github.com/lcb2024005-rgb/Parivar-Setu/blob/main/docs/RULE_ENGINE.md"><h3>Rule engine →</h3><p>Schemes as versioned, cited data; the rule lifecycle.</p></a>
+      <a class="card" href="https://github.com/lcb2024005-rgb/Parivar-Setu/blob/main/docs/RAG_PIPELINE.md"><h3>RAG pipeline →</h3><p>Clause chunking, hybrid retrieval, confidence gate.</p></a>
+      <a class="card" href="https://github.com/lcb2024005-rgb/Parivar-Setu/blob/main/docs/RESPONSIBLE_AI.md"><h3>Responsible AI →</h3><p>Threat model, privacy, prompt-injection defence, DPDP.</p></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Parivar Setu · Team DawnStreak · AI Kaushal Hackathon 2026</span>
+    <span>Sunita Devi and her family are a synthetic persona. Government integrations are mocked and badged SIMULATED.</span>
+  </div>
+</footer>
+</body>
+</html>

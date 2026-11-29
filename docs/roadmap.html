@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — Parivar Setu</title>
+<meta name="description" content="Parivar Setu 24-hour build plan, scope and path to a one-district pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo">से</span> Parivar Setu <span class="deva">परिवार सेतु</span></a>
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a class="active" href="roadmap.html">Roadmap</a></li>
+      <li><a href="design-review.html">Design review</a></li>
+      <li><a href="https://github.com/lcb2024005-rgb/Parivar-Setu">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="eyebrow">07 · योजना · The plan</span>
+    <h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">What four people build in 24 hours</h1>
+    <p class="lead">About 56 build hours remain once sleep, meals, check-ins and the final freeze are counted. The must-haves take about 40, so the golden path runs by hour 14. Anything that depends on a real government system is mocked behind the same interface the real API will use.</p>
+  </div>
+</header>
+
+<section id="scope" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Scope</h2>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card" style="border-top:4px solid var(--green)">
+        <h3>Must have</h3>
+        <ul class="list small">
+          <li>Hindi and Awadhi voice</li>
+          <li>Mock Family ID: 3 demo + 2,000 synthetic families</li>
+          <li>5 schemes as approved, cited rules</li>
+          <li><code>parivar_scan</code> + next question</li>
+          <li>Income certificate & bank passbook</li>
+          <li>Official form PDF, read back, consented</li>
+          <li>Mock filing, signed QR receipt, verify page</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--indigo)">
+        <h3>Should have</h3>
+        <ul class="list small">
+          <li>Bhojpuri and Urdu voice</li>
+          <li>RAG for "how" and "where"</li>
+          <li>Why panel with G.O. citations</li>
+          <li>Admin approval + impact preview + alert</li>
+          <li>Assisted mode for CSC / Anganwadi</li>
+          <li>The other 5 schemes</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--saffron)">
+        <h3>Stretch</h3>
+        <ul class="list small">
+          <li>The MCP server</li>
+          <li>Full officer console, side-by-side clause review</li>
+          <li>Drafting a rule from an uploaded G.O., live</li>
+          <li>District dashboard</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid #999">
+        <h3>Out of scope</h3>
+        <ul class="list small">
+          <li>Real Family ID, DigiLocker, e-District (mocked, SIMULATED)</li>
+          <li>WhatsApp and IVR</li>
+          <li>Postgres and Valkey</li>
+          <li>Live Kaggle tier</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <h2>Four checkpoints, one owner per area</h2>
+    <p class="muted">A: backend & graph · B: AI pipelines · C: frontend · D: data, rules, demo & pitch</p>
+    <div class="timeline" style="margin-top:22px">
+      <div class="tl"><div class="hrs">0–6 h</div><div class="card">
+        <p>Contracts, SSE, replay wrapper, rule engine and persona tests <b>(A)</b> · Hindi & Awadhi speech bake-off on 20 recorded clips <b>(B)</b> · app shell, chat, push-to-talk <b>(C)</b> · registry with 3 demo families and first 3 schemes <b>(D)</b></p>
+        <div class="chk">✓ "Hello, Awadhi": speak, see the transcript, hear an Awadhi reply; rule tests pass</div>
+      </div></div>
+      <div class="tl"><div class="hrs">6–14 h</div><div class="card">
+        <p>Full graph with both interrupts, document pipeline, form PDF, outbox, receipt, verify page <b>(A, B)</b> · confirmation cards, camera, review screen, receipt <b>(C)</b> · last 2 schemes, Hindi & Awadhi explanations, eval sets labelled <b>(D)</b></p>
+        <div class="chk">✓ Golden path end to end in Awadhi; backup video v1 recorded</div>
+      </div></div>
+      <div class="tl"><div class="hrs">14–20 h</div><div class="card">
+        <p>Should-haves in order: admin approval + impact preview, Why panel, RAG, Bhojpuri & Urdu voice, assisted mode; then stretch. Evals run and published.</p>
+        <div class="chk">✓ Feature freeze at hour 20</div>
+      </div></div>
+      <div class="tl"><div class="hrs">20–24 h</div><div class="card">
+        <p>Bug fixes only; replay cache warmed; 5 timed rehearsals; backup video v2 after the freeze.</p>
+        <div class="chk">✓ The presenter sleeps for 2 hours</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="eval">
+  <div class="wrap">
+    <h2>How we'll measure it</h2>
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Area</th><th>Test set</th><th>Bar</th></tr></thead>
+        <tbody>
+          <tr><td>Rules</td><td>48+ cases, incl. incomes exactly at the limit</td><td>All pass, or the rule can't be published</td></tr>
+          <tr><td>Dialect understanding</td><td>40 Awadhi, 40 Bhojpuri, 20 Hindi recordings, 6+ speakers</td><td>Every critical mistake caught by read-back</td></tr>
+          <tr><td>Handwritten documents</td><td>30 synthetic documents, incl. 10 passbooks</td><td>No uncaught error on account number or IFSC</td></tr>
+          <tr><td>Speed</td><td>20 voice turns over a phone hotspot, 8 GB GPU</td><td>Median reply ≤ 3.5 s</td></tr>
+          <tr><td>Safety</td><td>25 prompts: hidden instructions, fraud, distress</td><td>25 of 25 handled correctly</td></tr>
+          <tr><td>Scale</td><td>10 lakh synthetic families</td><td>Measured time shown on stage</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="after">
+  <div class="wrap grid g2">
+    <div>
+      <h2>After the hackathon</h2>
+      <ul class="list">
+        <li>WhatsApp and IVR on the same graph</li>
+        <li>Operator mode for CSCs</li>
+        <li>Native Bhojpuri and Awadhi voices</li>
+        <li>Remaining schemes via the admin screen</li>
+        <li>Bigger open models on State GPUs</li>
+        <li>A one-district pilot</li>
+      </ul>
+      <h3 style="margin-top:28px">A pilot needs</h3>
+      <ol class="list">
+        <li>A sandbox API for Family ID lookups</li>
+        <li>The filing API of one department (e.g. pension portal)</li>
+        <li>GPU time in the State Data Centre or on IndiaAI compute</li>
+      </ol>
+    </div>
+    <div>
+      <h2>90-day district pilot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Weeks</th><th>Work</th><th>Measured by</th></tr></thead>
+          <tbody>
+            <tr><td>1–2</td><td>Deploy on State / IndiaAI GPUs, connect Family ID, load test</td><td>Passes at 2× expected peak</td></tr>
+            <tr><td>3–10</td><td>Citizens use the app; operators use assisted mode at CSCs</td><td>Applications filed, fields auto-filled, time to file, speech error per dialect</td></tr>
+            <tr><td>11–13</td><td>Compare with a matched district</td><td>Rejection rate, cost per application, complaints</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Parivar Setu · Team DawnStreak · AI Kaushal Hackathon 2026</span>
+    <span><a href="index.html">← Back to overview</a></span>
+  </div>
+</footer>
+</body>
+</html>
